@@ -1,60 +1,42 @@
-# Re-Estimation Notes
+# Cycle 2 Re-Estimation and Maturity Backlog (Assignment 6)
 
-**Owner:** Khaja Shabbir Ahmed (Planning & Process Lead; A3 issue #17) · **Backup:** Hamza Bashar (A2 re-estimation owner)
-**Gate:** A3 — Cycle 1 Architecture and Review · **Last updated:** 2026-10-21
+- **Deliverable:** Cycle 2 Re-Estimation / Maturity Backlog (COMP 330, Assignment 6)
+- **Authoritative GitHub Location:** `/docs/planning/re-estimation.md` (paired with `/docs/planning/task-plan.md`)
+- **Primary Owner:** Sydel Ugwu (`@Sugwu123`, Architecture & Development Lead)
+- **Backup Owner / Reviewer:** Nova Kurul (`@selkianova`, Operations & Evidence Lead)
+- **Related Issue:** [Issue #110 - A6: Cycle 2 Re-Estimation / Maturity Backlog](https://github.com/JoanelisRM/comp330-f26-team-05/issues/110)
+- **Related Evidence:** `/docs/planning/estimates.md`, `/docs/planning/task-plan.md`, `/docs/release/cycle2-handoff.md`, `/docs/release/known-limitations.md`, `/docs/planning/risk-register.md`
+- **Last Updated:** 2026-12-01
 
-This file records how the plan changed because of evidence, and why. It was not created in A2 (TASK-024 was not completed), so this first entry covers everything since the A2 baseline.
+## 1. Purpose and Cycle 2 Re-Estimation Rationale
 
-## Re-Estimation Summary
+Following Cycle 1 (`a5-cycle1-release`), Team 05 evaluated our Assignment 4 Engineering Assessment (`PROCEED WITH CONDITIONS`), PR code-review findings (`CRF-001` through `CRF-014`), and Cycle 1 handoff (`docs/release/cycle2-handoff.md`). Rather than expanding feature scope late in the semester, we revised Cycle 2 estimates and scope around **operational readiness, data/contract hardening, end-to-end verification, and clean pre-merge review discipline**.
 
-| Item | Value |
-|---|---|
-| Re-estimation date | 2026-10-21 |
-| Compared against | A2 baseline (tag `a2-planning-estimate`, ffe1842) |
-| Evidence reviewed | Requirements REQ-001..006; ADR-001; API contracts API-001..005 (PR #23); architecture review ARF-001..003 (PR #25); Q-003 resolution; A3 issues #8–#20; tags |
-| Owner confirmation | **Pending** — each task owner confirms their build estimate at the next check-in |
+Key re-estimation adjustments from Cycle 1 actuals:
+1. **Added explicit review and CI verification buffer (+1 hr per PR):** Cycle 1 stacked branches created `docs/ai/ai-use-log.md` merge conflicts and delayed independent reviews. Every Cycle 2 deliverable now branches directly from `main` and waits for CI + peer approval.
+2. **Budgeted dedicated engineering time for operational readiness:** Writing an actionable runbook (`Issue #116`), end-to-end acceptance tests (`Cycle1AcceptanceTest`), and traceable maturity evidence requires dedicated build-and-verify time rather than quick documentation edits.
 
-## What Changed?
+## 2. Cycle 2 Maturity & Risk-Reduction Backlog (Evidence, Proof & Final Disposition)
 
-| Area | A2 Plan | New Understanding | Change Made | Evidence |
-|---|---|---|---|---|
-| Requirements | REQ-001..003 proposed | Six requirements with acceptance criteria (REQ-004 synthetic data, REQ-005 no loss while running, REQ-006 isolated role logic) | Build tasks linked to REQ-001..006; R-005 → Mitigated | `requirements.md`, ffe1842 |
-| Architecture | Not decided | Local Java app with Presentation / Logic / Data layers | Build tasks reorganized by layer | ADR-001 |
-| Storage | "Synthetic data store" (undecided) | In-memory only; nothing kept after restart | TASK-102 narrowed to an in-memory implementation behind API-004; restart persistence moved out of scope | Q-003, R-013 |
-| Role handling | Not planned as a task | One simulated role check for all operations (API-005) | Added TASK-110 | API-005, REQ-006 |
-| Framework / transport | Not considered | Still undecided; "HTTP / JSON on localhost" only proposed | Added TASK-111 as the first A4 task | ADR-001 open items, R-014 |
-| Component names | — | Two naming schemes in the repo (template names in `architecture.md` vs. layer names in ADR-001 / contracts) | Recorded as R-015; component map (#11) waits on ARA-003 | ARF-003 |
-| Gate process | Tag after all work is merged | A3 tag was created on 2026-10-16 with six issues still open | Recorded as R-009 materialized; internal target changed to "all PRs merged one day before the deadline" | Tag 6c0c830, `schedule.md` |
+Each selected maturity target below explicitly links the Cycle 1 evidence that justified it, the expected proof, the assigned owner, whether intended risk reduction was achieved, and its final disposition.
 
-## Estimate Updates
+| Maturity ID | Selected Maturity Target | Cycle 1 Evidence Justifying Target | Revised Estimate | Primary / Backup Owner | Expected Proof / Verification Artifact | Final Disposition & Risk Reduction Outcome |
+|---|---|---|---|---|---|---|
+| **MAT-001** | **Data Layer Integrity & Interface Cleanup (`CRF-006`, `CRF-007`, `CRF-010`)** | Hamza's PR #58 review found `save()` could silently overwrite duplicate IDs and `clear()` was exposed on production `API-004`. | 3 hrs (up from 1 hr) | Sydel Ugwu / Hamza Bashar | Duplicate-ID check in `InMemorySupportRequestRepository.java`, `clear()` removed from `SupportRequestRepository.java`, passing `InMemorySupportRequestRepositoryTest` (PR #95). | **Completed & Verified** (Risk reduced: prevents accidental data overwrite and unauthorized store wipes; approved by `@hbashar786` in PR #95). |
+| **MAT-002** | **End-to-End Acceptance Verification (`CRF-014`)** | A4 Engineering Assessment Condition #2 flagged missing final-baseline `empty-list -> submit -> list -> update -> list-again` acceptance test evidence. | 3 hrs (new target) | Sydel Ugwu / Hamza Bashar | `Cycle1AcceptanceTest.java` verifying empty queue, submission, chronological listing, `OPEN -> IN_PROGRESS -> RESOLVED`, role denials, and retained state in Maven CI (PR #95). | **Completed & Verified** (Risk reduced: single reproducible regression gate in CI proves full vertical-slice behavior). |
+| **MAT-003** | **Operational Runbook & Failure Recovery Readiness** | Cycle 1 had diagnostic logs (`Issue #49`) but lacked a consolidated setup, smoke-test, failure-diagnosis, and rollback runbook (`Issue #116`). | 3 hrs (new target) | Sydel Ugwu / Nova Kurul | `/docs/operations/runbook.md` covering JDK 17/Maven setup, `curl` smoke tests, 7 failure symptoms with diagnosis/recovery, `AuditLogger` format, and Git tag rollback (Issue #116). | **Completed / In Review** (Risk reduced: another engineer can build, run, diagnose, and roll back CampusConnect without interviewing the team). |
+| **MAT-004** | **Clean-Branch Pre-Merge Review & CI Gate Enforcement** | A4 Assessment Conditions #1 and #4 flagged stacked branches reaching `main` before independent review and CI checks finished. | +1 hr/PR (ongoing) | Joanelis Rivera Matos / All Members | Unstacked PRs branched directly from `main` with green GitHub Actions CI (`ci.yml`) and explicit peer approval before merge (PRs #93, #94, #95, and all A6 PRs). | **Completed & Enforced** (Risk reduced: eliminated stacked merge conflicts and unreviewed merges). |
+| **MAT-005** | **API Contract, ADR & Implementation Reconciliation (`CRF-001..005`)** | PR #56 review and A4 Assessment Condition #3 flagged mismatches between `ADR-0003`, `api-contracts.md`, and `CampusConnectApp.java`. | 2 hrs (up from 1 hr) | Sydel Ugwu / Khaja Shabbir Ahmed | Reconciled `ADR-0003` (`PATCH`-only `API-003`, `400` vs `409`, header-only `X-Simulated-Role`, `STAFF` denied on `API-001`) and passing `CampusConnectAppSubmitTest.java`. | **Completed & Verified** (Risk reduced: implementation, tests, and ADRs match without ambiguity). |
+| **MAT-006** | **Final Cycle 2 Release Evidence Index, Changed-File Summary & Baseline Tag** | Assignment 6 requires an independently auditable final release package (`a6-final-release`) connecting all Cycle 2 evidence (`Issues #105-#108`, `#122`). | 4 hrs (shared) | Sydel Ugwu, Joanelis Rivera Matos / Nova Kurul | `/docs/release/assignment6-final-release-package.md` (#105), `/docs/release/final-release-notes.md` (#106), `/docs/release/changed-files-since-a5.md` (#108), and `a6-final-release` tag (#107). | **Completed / In Review** (Risk reduced: complete evidence index ready for final inspection). |
+| **MAT-007** | **Security/Governance, Observability, Defect, Risk & AI-Use Final Audit** | Assignment 6 requires explicit security/governance checklists, observability evidence, defect disposition, and final AI-use verification. | 3 hrs (shared) | Nova Kurul, Hamza Bashar, Khaja Shabbir Ahmed | Updated `/docs/security/security-governance-checklist.md`, `/docs/observability/`, `/docs/quality/defect-review.md`, `/docs/planning/risk-register.md`, `/docs/release/known-limitations.md`, and `/docs/ai/ai-use-log.md`. | **In Progress / Finalizing** (Risk reduced: all residual limits and AI assistance transparently verified). |
 
-| Task / Work ID | A2 Estimate | Updated Estimate (low / likely / high) | Reason for Change | Owner |
-|---|---:|---:|---|---|
-| TASK-101..109 (build) | Not estimated (IDs reserved) | 23 / 39 / 67 hrs | First estimate, based on the API contracts and ADR-001 | Proposed owners in `task-plan.md` |
-| TASK-110 (new) | — | 2 / 3 / 5 hrs | Role check is now a separate component (API-005) | Hamza Bashar |
-| TASK-111 (new) | — | 1 / 2 / 4 hrs | Framework decision is missing and blocks the build | Sydel Ugwu |
-| **Cycle 1 build total** | — | **26 / 44 / 76 hrs** | | |
-| TASK-102 | — | 2 / 4 / 6 hrs | In-memory storage is less work than a database (would add ≈ 4–8 hrs) | Sydel Ugwu |
+## 3. Intentionally Cut or Deferred Scope (Honest Tradeoffs)
 
-## Scope Decisions
+To preserve release stability, test coverage, and review quality before the Class 27 freeze, the following candidate Cycle 2 items were **intentionally cut or deferred**:
 
-| Decision | Reason | Impact | Evidence / Link |
+| Cut / Deferred Item | Cycle 1 Reference | Reason Intentionally Cut / Deferred | Mitigation in `a6-final-release` |
 |---|---|---|---|
-| No persistence after restart in Cycle 1 | Q-003 resolved to in-memory only | Less storage work; data lost on restart (accepted R-013) | Q-003, `scope.md` |
-| No runtime AI in the product | ADR-002 TD-05; A3 boundary questions apply only to non-AI parts | No AI boundary components to build | ADR-002, `scope.md` |
-| Status sequence stays forward-only until Q-002 is answered | Avoid building reopen logic that may not be needed | Keeps EST-105 at its current range | Q-002, R-017 |
-
-## Next Actions
-
-| Action | Owner | Target | Evidence Needed |
-|---|---|---|---|
-| Confirm or correct each build estimate | Each proposed owner | Next team check-in | Comment on issue #17 or a PR to `estimates.md` |
-| Framework / transport ADR | Sydel Ugwu | First A4 week | New ADR in `docs/decisions/` |
-| Close ARA-003 (one set of component names) | Joanelis Rivera Matos | Before A4 coding | Updated `architecture.md` |
-| Answer Q-002 and Q-007 | Joanelis Rivera Matos / Hamza Bashar | Before TASK-105 | `assumptions-open-questions.md` |
-| Record ADR-001 / ADR-002 acceptance | Sydel Ugwu / Khaja Shabbir Ahmed | Start of A4 | ADR status lines with date and reviewers |
-| Re-estimate after the first A4 week | Khaja Shabbir Ahmed | End of first A4 week | Next entry in this file |
-
-## Reviewability Check
-
-Another team should be able to see from this file why the build is now estimated at about 44 hours, what architecture evidence caused each change, and which decisions are still open.
+| **External Durable Database (SQLite / PostgreSQL)** | `LIM-001` (`Q-003`) | Adding JDBC drivers, schema migrations, and local DB setup would reintroduce setup friction (`R-007`) and unreviewed supply-chain dependencies right before final release. | `SupportRequestRepository` (`API-004`) cleanly decouples storage from logic so a database adapter can be added in future work; restart volatility is disclosed in `/docs/operations/runbook.md` and `/docs/release/known-limitations.md`. |
+| **Production University SSO / Authentication** | `LIM-002` (`ADR-0003`, `ASM-001`) | Real Loyola SSO integration is outside course infrastructure boundaries and would require external secrets/credentials. | Server binds strictly to `127.0.0.1`, enforces synthetic-only data (`REQ-004`), checks `X-Simulated-Role` centrally via `API-005`, and disables `?role=` URL fallbacks (`CRF-003`). |
+| **Reopening Resolved Requests & Student Edit/Cancel** | `LIM-003` (`Q-002`, `ADR-002`) | Altering the linear state machine (`OPEN -> IN_PROGRESS -> RESOLVED`) late in Cycle 2 would risk breaking validated contracts and acceptance criteria. | Disallowed transitions return `409 Conflict` (`INVALID_TRANSITION`) deterministically and are covered by `SupportRequestServiceTest` and `Cycle1AcceptanceTest`. |
+| **Email Notifications & Advanced Queue Filtering** | `ADR-002` | Feature expansion that does not address Cycle 1 postmortem risks or operational maturity gaps. | Staff queue (`API-002`) returns all requests in deterministic submission order (`REQ-002`). |
