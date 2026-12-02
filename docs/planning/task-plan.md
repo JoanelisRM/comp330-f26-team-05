@@ -1,48 +1,48 @@
 # Task Plan
 
 **Owner:** Khaja Shabbir Ahmed (Planning & Process Lead) · **Backup:** Nova Kurul
-**Gate:** A6 — Final Cycle 2 Release · **Last updated:** 2026-11-24 · **Tracking issues:** #17 (A3), #110 (A6 re-estimation and maturity backlog)
+**Gate:** A6 — Final Cycle 2 Release · **Last updated:** 2026-12-02 · **Tracking issues:** #17 (A3), #110 (A6 re-estimation and maturity backlog)
 
-Every deliverable has a GitHub Issue; the issue and its merged, reviewed PR are the completion evidence. This file is the planning view of that work. Statuses were checked against `main` at `1bb17f4` and GitHub on 2026-11-24. Re-check them on the final commit before the `a6-final-release` tag.
+Every deliverable has a GitHub Issue; the issue and its merged, reviewed PR are the completion evidence. This file is the planning view of that work. Statuses were checked against `main` at `981e2aa` and GitHub on 2026-12-02. Re-check them on the final commit before the `a6-final-release` tag.
 
 ## Active Task Plan
 
 ### Part 1 — A6 deliverables (issues #105–#123)
 
-| Issue | Deliverable | Owner | Backup / Reviewer | PR | Status (2026-11-24) |
+| Issue | Deliverable | Owner | Backup / Reviewer | PR | Status (2026-12-02) |
 |---|---|---|---|---|---|
-| #105 | A6 final evidence README | Sydel Ugwu | Nova Kurul | — | Not started |
+| #105 | A6 final evidence README | Sydel Ugwu | Nova Kurul | #130 | In review |
 | #106 | Final release notes | Joanelis Rivera Matos | Sydel Ugwu | — | Draft on a branch; no PR yet |
 | #107 | Final release baseline (`a6-final-release` tag, GitHub Release) | Joanelis Rivera Matos | Sydel Ugwu | — | After the last merge |
 | #108 | Changed-file summary since A5 | Joanelis Rivera Matos | Sydel Ugwu | — | Draft on a branch; no PR yet |
-| #109 | Postmortem / Cycle 2 learning summary | Hamza Bashar | Khaja Shabbir Ahmed | — | Not started |
-| #110 | Cycle 2 re-estimation / maturity backlog | Sydel Ugwu | Nova Kurul | — | Not started; this file and `re-estimation.md` updated by their owner |
+| #109 | Postmortem / Cycle 2 learning summary | Hamza Bashar | Khaja Shabbir Ahmed | #127 | In review |
+| #110 | Cycle 2 re-estimation / maturity backlog | Sydel Ugwu | Nova Kurul | #129, #126 | In review; both change `task-plan.md` and `re-estimation.md` and must be combined into one version |
 | #111 | Final testing and validation evidence | Hamza Bashar | Khaja Shabbir Ahmed | — | Not started |
-| #112 | CI/CD final evidence | Nova Kurul | Joanelis Rivera Matos | #124 | In review (no reviewer yet) |
+| #112 | CI/CD final evidence | Nova Kurul | Joanelis Rivera Matos | #124 | Merged 2026-11-24 (Comment review, no approval) |
 | #113 | Final defect review summary | Hamza Bashar | Khaja Shabbir Ahmed | — | Not started |
-| #114 | Final risk register / residual risks | Khaja Shabbir Ahmed | Hamza Bashar | #125 | In review |
-| #115 | Observability evidence | Nova Kurul | Joanelis Rivera Matos | #124 | In review (no reviewer yet) |
-| #116 | Runbook / operational readiness | Sydel Ugwu | Nova Kurul | — | Not started |
-| #117 | Operational failure / recovery notes | Hamza Bashar | Khaja Shabbir Ahmed | — | Not started |
-| #118 | Security / governance evidence | Nova Kurul | Joanelis Rivera Matos | #124 | In review (no reviewer yet) |
-| #119 | AI-use log final update | Nova Kurul | Joanelis Rivera Matos | #124 | In review (no reviewer yet) |
+| #114 | Final risk register / residual risks | Khaja Shabbir Ahmed | Hamza Bashar | #125 | Approved by Hamza |
+| #115 | Observability evidence | Nova Kurul | Joanelis Rivera Matos | #124 | Merged 2026-11-24 (Comment review, no approval) |
+| #116 | Runbook / operational readiness | Sydel Ugwu | Nova Kurul | #128 | In review |
+| #117 | Operational failure / recovery notes | Hamza Bashar | Khaja Shabbir Ahmed | #127 | In review |
+| #118 | Security / governance evidence | Nova Kurul | Joanelis Rivera Matos | #124 | Merged 2026-11-24 (Comment review, no approval) |
+| #119 | AI-use log final update | Nova Kurul | Joanelis Rivera Matos | #124 | Merged 2026-11-24 (Comment review, no approval) |
 | #120 | Traceability update | Khaja Shabbir Ahmed | Hamza Bashar | — | After the other A6 PRs merge |
 | #121 | Final workflow traceability evidence | Khaja Shabbir Ahmed | Hamza Bashar | — | After the other A6 PRs merge |
 | #122 | Final presentation materials | Joanelis Rivera Matos | Sydel Ugwu | — | Draft on a branch; no PR yet |
-| #123 | Cycle 2 maturity target disposition | Khaja Shabbir Ahmed | Hamza Bashar | #125 | In review |
+| #123 | Cycle 2 maturity target disposition | Khaja Shabbir Ahmed | Hamza Bashar | #125 | Approved by Hamza |
 
 ### Part 2 — Cycle 2 maturity targets
 
 Chosen from Cycle 1 evidence; the reason, expected proof and outcome of each are in `docs/release/cycle2-maturity-summary.md` (PR #125). None has its own issue or estimate yet (R-024).
 
-| ID | Target | Owner | Status (2026-11-24) |
+| ID | Target | Owner | Status (2026-12-02) |
 |---|---|---|---|
-| MT-01 | Observability plan for the running system | Nova Kurul | In review (#124) |
-| MT-02 | Security and governance checklist | Nova Kurul | In review (#124) |
+| MT-01 | Observability plan for the running system | Nova Kurul | Done (#124) |
+| MT-02 | Security and governance checklist | Nova Kurul | Done (#124) |
 | MT-03 | Merge the Data Layer fixes and the end-to-end acceptance test | Sydel Ugwu / Hamza Bashar | Not done: PR #95 approved, merge conflict |
 | MT-04 | Branch protection: approval and passing CI before merge | Joanelis Rivera Matos | Not done |
 | MT-05 | `a6-final-release` on the final commit | Joanelis Rivera Matos | After the last merge (#107) |
-| MT-06 | Runbook | Sydel Ugwu | Not done (#116) |
+| MT-06 | Runbook | Sydel Ugwu | In review (#128) |
 | MT-07 | Durable storage (SQLite) | Sydel Ugwu / Hamza Bashar | Not started |
 | MT-08 | Real authentication | Sydel Ugwu / Nova Kurul | Not started |
 | MT-09 | Controlled reopening with an audit comment | Hamza Bashar / Khaja Shabbir Ahmed | Not started |
@@ -131,4 +131,5 @@ A task is complete when it meets the team **Definition of Done** in `docs/team/w
 | 2026-10-21 | TASK-103..105 | Linked to API-001..003 | API contracts merged | PR #23 |
 | 2026-10-21 | TASK-110, TASK-111 | Added role-check task and framework/transport decision task | ADR-001 and API-005 | ADR-001 |
 | 2026-10-21 | A2 items | Statuses recorded as Done / not completed from repository evidence | Keep tagged statuses accurate (A1 feedback) | This file |
+| 2026-12-02 | Part 1, Part 2 | #124 merged (MT-01, MT-02 Done); #127–#130 opened; #125 approved | Review CRF-031 | PRs #124–#130 |
 | 2026-11-24 | All | Statuses for A3, A4 and A5 brought up to date (the file had not been updated since A3); A6 deliverables (#105–#123) and Cycle 2 targets MT-01..MT-10 added | A6 gate; statuses must be accurate when tagged | Issues #105–#123, PR #125 |

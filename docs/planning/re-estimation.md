@@ -1,7 +1,7 @@
 # Re-Estimation Notes
 
 **Owner:** Khaja Shabbir Ahmed (Planning & Process Lead; A3 issue #17) · **Backup:** Hamza Bashar (A2 re-estimation owner)
-**Gate:** A6 — Final Cycle 2 Release · **Last updated:** 2026-11-24 · **Tracking issues:** #17 (A3), #110 (A6)
+**Gate:** A6 — Final Cycle 2 Release · **Last updated:** 2026-12-02 · **Tracking issues:** #17 (A3), #110 (A6)
 
 This file records how the plan changed because of evidence, and why. The newest entry is first: **Cycle 2 (A6)**, then the **A3 entry** (2026-10-21), which covered everything since the A2 baseline.
 
@@ -26,17 +26,17 @@ This file records how the plan changed because of evidence, and why. The newest 
 
 Targets come from Cycle 1 evidence; reasons and outcomes are in `cycle2-maturity-summary.md` (PR #125). Estimates are low / likely / high hours.
 
-| Target | Estimate | Owner | Outcome (2026-11-24) |
+| Target | Estimate | Owner (primary / backup) | Outcome (2026-12-02) |
 |---|---:|---|---|
-| MT-01 Observability plan | 2 / 3 / 4 | Nova Kurul | In review (#124) |
-| MT-02 Security and governance checklist | 2 / 3 / 4 | Nova Kurul | In review (#124) |
-| MT-03 Merge PR #95 (conflict, CI, merge) | 0.5 / 1 / 2 | Sydel Ugwu | Not done |
-| MT-04 Branch protection on `main` | 0.25 / 0.5 / 1 | Joanelis Rivera Matos | Not done |
+| MT-01 Observability plan | 2 / 3 / 4 | Nova Kurul | Done (#124) |
+| MT-02 Security and governance checklist | 2 / 3 / 4 | Nova Kurul | Done (#124) |
+| MT-03 Merge PR #95 (conflict, CI, merge) | 0.5 / 1 / 2 | Sydel Ugwu / Hamza Bashar | Not done yet |
+| MT-04 Branch protection on `main` | 0.25 / 0.5 / 1 | Joanelis Rivera Matos | Not done yet |
 | MT-05 Final tag and GitHub Release | 0.25 / 0.5 / 1 | Joanelis Rivera Matos | After the last merge |
-| MT-06 Runbook | 2 / 3 / 5 | Sydel Ugwu | Not done |
-| MT-07 Durable storage (SQLite), with ADR and restart test | 6 / 10 / 16 | Sydel Ugwu | Not started |
-| MT-08 Real authentication (hashed passwords, sessions), with ADR and tests | 10 / 16 / 24 | Sydel Ugwu | Not started |
-| MT-09 Controlled reopening with an audit comment | 3 / 5 / 8 | Hamza Bashar | Not started |
+| MT-06 Runbook | 2 / 3 / 5 | Sydel Ugwu | In review (#128) |
+| MT-07 Durable storage (SQLite), with ADR and restart test | 6 / 10 / 16 | Sydel Ugwu / Hamza Bashar | Not started |
+| MT-08 Real authentication (hashed passwords, sessions), with ADR and tests | 10 / 16 / 24 | Sydel Ugwu / Nova Kurul | Not started |
+| MT-09 Controlled reopening with an audit comment | 3 / 5 / 8 | Hamza Bashar / Khaja Shabbir Ahmed | Not started |
 | MT-10 Browser page (plain HTML/JS) | 8 / 12 / 20 | Not assigned | Not started |
 | **Code targets MT-07..MT-10** | **27 / 43 / 68** | | |
 
