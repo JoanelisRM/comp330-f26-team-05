@@ -4,7 +4,7 @@
 **Gate:** A6 — Final Cycle 2 Release · **Last updated:** 2026-11-24 · **Tracking issues:** #114 (A6), #86 (A5), #54 (A4)
 **Status:** Proposed — pending review by the backup owner
 
-**Review basis.** Checked against `main` at `1bb17f4` on 2026-11-24 (CI run #43 passed, 36 tests). The application code has not changed since `e9f93e6` (the RF-06 fix, A5); everything merged after that is documentation. No Cycle 2 code change has reached `main` yet, so every limitation below is still present on `main`. Cycle 2 targets and their outcome are in [`cycle2-maturity-summary.md`](cycle2-maturity-summary.md). Open PRs that would change a limitation are named but not counted as done: #95 (Data Layer fixes and end-to-end acceptance test). Re-check this file on the final commit before the `a6-final-release` tag.
+**Review basis.** Checked against `main` at `981e2aa` on 2026-12-02 (CI run #49 passed, 36 tests). The application code has not changed since `e9f93e6` (the RF-06 fix, A5); everything merged after that is documentation. No Cycle 2 code change has reached `main` yet, so every limitation below is still present on `main`. Cycle 2 targets and their outcome are in [`cycle2-maturity-summary.md`](cycle2-maturity-summary.md). Open PRs that would change a limitation are named but not counted as done: #95 (Data Layer fixes and end-to-end acceptance test). Re-check this file on the final commit before the `a6-final-release` tag.
 
 **Severity** is the effect on a user or demo of the final release: **High** blocks a required workflow, **Medium** limits or confuses a workflow, **Low** is cosmetic or only matters beyond this course.
 
@@ -23,9 +23,9 @@
 | LIM-009 | Category is free text; any non-blank value is accepted. | Categories can be inconsistent. | Low | Staff read the category as entered. | Deferred | Hamza Bashar | Agree a fixed category list (C-Q1) and validate it. | C-Q1 in `api-contracts.md` |
 | LIM-010 | A resolved request cannot be reopened, and a status cannot move backwards (Open → In Progress → Resolved only). | A request resolved by mistake has to be submitted again. | Low | Submit a new request. | Accepted (Cycle 1, by design) | Joanelis Rivera Matos | Revisit Q-002 if staff need to reopen requests. | Q-002, REQ-003, `RequestStatusTest` |
 
-## Cycle 2 Status (2026-11-24)
+## Cycle 2 Status (2026-12-02)
 
-The "Cycle 2 Action" column above was the plan. This is the status on 2026-11-24; it will be updated before the tag.
+The "Cycle 2 Action" column above was the plan. This is the status on 2026-12-02; it will be updated before the tag.
 
 | ID | Cycle 2 Target | Status | Disposition for the Release if Unchanged |
 |---|---|---|---|
@@ -77,8 +77,8 @@ Runtime findings (RF) come from local builds and HTTP checks in A4 (`test-eviden
 
 | Area | What Has Been Verified | What Has Not Been Verified | Related Evidence |
 |---|---|---|---|
-| Automated tests | `main` `1bb17f4`: 36/36 in CI (run #43). With open PR #95 merged locally: 41/41. | Tests in #95 are not on `main` until it merges. | `docs/testing/ci-evidence.md` |
-| End-to-end flow | HTTP run FT-002 on `321aef6` (same code as `1bb17f4`): 12 of 12 steps, no restart (`final-test-evidence.md`). | No automated end-to-end test over HTTP; `Cycle1AcceptanceTest` (PR #95, not merged) runs through the Logic Layer only. | `final-test-evidence.md`, PR #95 |
+| Automated tests | `main` `981e2aa`: 36/36 in CI (run #49). With open PR #95 merged locally: 41/41. | Tests in #95 are not on `main` until it merges. | `docs/testing/ci-evidence.md` |
+| End-to-end flow | HTTP run FT-002 on `321aef6` (same code as `981e2aa`): 12 of 12 steps, no restart (`final-test-evidence.md`). | No automated end-to-end test over HTTP; `Cycle1AcceptanceTest` (PR #95, not merged) runs through the Logic Layer only. | `final-test-evidence.md`, PR #95 |
 | Staff list over HTTP | Reviewer HTTP check on PR #76 (2026-10-30): fields, empty list, new requests, status changes, student denied. An HTTP test on `main` checks that a listed request appears (PR #97). | No HTTP test of each field in the list yet. | PR #76 review, PR #97 |
 | Failure paths | Storage failure returns `500` (test `storageFailureReturns500AndNeverSuccess`). | Simultaneous requests, very large inputs. | API-001, REQ-005 |
 
