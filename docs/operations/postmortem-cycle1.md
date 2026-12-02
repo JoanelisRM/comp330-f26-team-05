@@ -3,10 +3,10 @@
 **Incident ID:** None. This is a review of the Cycle 1 release (A4–A5), not of a single runtime incident; no incident was recorded in `incident-response-notes.md`. Tracking issue: #109
 **Date:** 2026-10-29 to 2026-11-10 (A4 construction to A5 release)
 **Postmortem Date:** 2026-12-01
-**Status:** Draft
+**Status:** Final
 **Owners:** Hamza Bashar (Quality & Review Lead, author) · Khaja Shabbir Ahmed (backup / reviewer)
 
-This record is blameless. People are named only as owners of evidence or actions. Status is as of `main` at `981e2aa`.
+This record is blameless. People are named only as owners of evidence or actions. Status is as of `main` at `187f385`.
 
 ## Executive Summary
 
@@ -133,7 +133,7 @@ Linked to the Cycle 2 maturity targets in `cycle2-maturity-summary.md`. Status m
 | PM-03 | Merge PR #95, or record it as deferred with owner, impact and acceptance criterion | Sydel Ugwu | High | Open | P1; MT-03; instructor condition 3 |
 | PM-04 | Create the final tag once, after the last merge, and check it with `git ls-remote --tags origin` | Joanelis Rivera Matos | High | Open | P2; MT-05; R-006 |
 | PM-05 | Every "fixed" or "Done" in a release document names the PR and test on `main` | All document owners, checked in review | Medium | In use in A6 (#125, #126) | P6; R-023 |
-| PM-06 | Internal deadline two days before the gate, with a mid-cycle check of planned against merged work | Khaja Shabbir Ahmed | Medium | Open | P4; R-021; R-024 |
+| PM-06 | Internal deadline two days before the gate, with a mid-cycle check of planned against merged work | Khaja Shabbir Ahmed | Medium | Accepted by owner (#127 review); not yet in place | P4; R-021; R-024 |
 | PM-07 | Use a JSON library, or keep parsing in one tested helper | Sydel Ugwu | Low | Deferred (future work) | P5; R-022 |
 
 ## Engineering Evidence to Update
@@ -142,8 +142,8 @@ Linked to the Cycle 2 maturity targets in `cycle2-maturity-summary.md`. Status m
 |---|---|---|---|
 | `docs/testing/final-test-evidence.md` | Final run on the frozen commit, with the release manifest | Hamza Bashar (#111) | Open |
 | `docs/quality/defect-review.md` | Final disposition of CRF-006/007/010 depending on PR #95 | Hamza Bashar (#113) | Open |
-| `docs/planning/risk-register.md` | R-006, R-021 and R-024 outcomes at the final tag | Khaja Shabbir Ahmed (#114) | In review (#125) |
-| `docs/release/cycle2-maturity-summary.md` | Final status of MT-03, MT-04, MT-05 | Khaja Shabbir Ahmed (#123) | In review (#125) |
+| `docs/planning/risk-register.md` | R-006, R-021 and R-024 outcomes at the final tag | Khaja Shabbir Ahmed (#114) | Merged (#125, `187f385`) |
+| `docs/release/cycle2-maturity-summary.md` | Final status of MT-03, MT-04, MT-05 | Khaja Shabbir Ahmed (#123) | Merged (#125, `187f385`) |
 | `docs/team/working-agreements.md` | Add the re-review rule (PM-02) to the Definition of Done | Joanelis Rivera Matos | Open |
 
 ## Recurrence Prevention / Detection

@@ -2,7 +2,7 @@
 
 **Owner:** Hamza Bashar (Quality & Review Lead) · **Backup / Reviewer:** Khaja Shabbir Ahmed
 **Gate:** A6 — Final Cycle 2 Release · **Tracking issue:** #117
-**Last updated:** 2026-12-01 · **Status as of:** `main` at `981e2aa` (application code unchanged since `e9f93e6`)
+**Last updated:** 2026-12-01 · **Status as of:** `main` at `187f385` (application code unchanged since `e9f93e6`)
 
 This file lists the ways the final release can fail, how an operator notices each one, and what to do about it. It covers the system as it is, within its documented limits: a local, single-machine demonstration with synthetic data. Setup and normal operation are in the runbook (`runbook.md`, #116); the signals themselves are described in [`observability-plan.md`](../observability/observability-plan.md).
 
@@ -32,7 +32,7 @@ The release is only supported under these conditions. If any of them is not true
 | FM-05 | Unexpected error while handling a request | A runtime exception in any layer, e.g. storage failure | HTTP `500` with `"status":"ERROR"`; log line `level=ERROR event=REQUEST_FAILED` with the exception type | That request fails; it is **never reported as a success** | Read the log line; retry. If it repeats, restart (FM-04 applies) and report a defect | Test `storageFailureReturns500AndNeverSuccess`; from code |
 | FM-06 | Missing or wrong role | No `X-Simulated-Role` header, an unknown role, or the role put in the URL | HTTP `403 ROLE_DENIED`; `WARN ROLE_DENIED` log line naming the role and the action | Request refused; nothing changed | Send the correct header | FT-002 steps 5, 6, 11; `RoleCheckServiceTest` |
 | FM-07 | Invalid input | Missing fields, whitespace, malformed JSON | HTTP `400 VALIDATION_ERROR` listing every missing field; `WARN SUBMISSION_REJECTED` | Request refused; nothing stored | Fix the request body | FT-002 step 3; `CampusConnectAppSubmitTest` |
-| FM-08 | Unknown status value | `{"newStatus":"DONE"}` | HTTP `400`, but the message says "Target status must not be null" | Request refused; status unchanged | Use `IN_PROGRESS` or `RESOLVED`. The message is misleading (FT-OBS-03) | Verified |
+| FM-08 | Unknown status value | `{"newStatus":"DONE"}` | HTTP `400`, but the message says "Target status must not be null" | Request refused; status unchanged | Use `IN_PROGRESS` or `RESOLVED`. The message is misleading; new finding, recorded here as FM-08 | Verified |
 | FM-09 | Invalid transition or unknown request | Resolved → Open; an ID that does not exist | `409 INVALID_TRANSITION` or `404 NOT_FOUND`; `WARN TRANSITION_REJECTED` | Request refused; status unchanged | None needed; this is correct behaviour | FT-002 steps 9, 10; `RequestStatusTest` |
 | FM-10 | Wrong HTTP method on the status route | `POST` instead of `PATCH` | `404 Endpoint not found` (not `405`) | Request refused | Use `PATCH` | Verified; CRF-024 (deferred) |
 | FM-11 | Audit log lost | The terminal is closed, or output was not saved | No record of what happened | Events cannot be investigated afterwards | Start with output saved: `... --serve 8080 \| tee campusconnect.log` | From code: the log only goes to the console |
@@ -94,3 +94,4 @@ These runs were done by Claude in a sandbox while drafting this file and are not
 | Date | Change |
 |---|---|
 | 2026-12-01 | First version (#117) |
+| 2026-12-02 | Review fixes: FM-08 cited as its own finding; basis moved to `187f385` (#127 review) |
