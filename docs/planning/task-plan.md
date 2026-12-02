@@ -20,7 +20,7 @@ Every deliverable has a GitHub Issue; the issue and its merged, reviewed PR are 
 | #111 | Final testing and validation evidence | Hamza Bashar | Khaja Shabbir Ahmed | — | Not started |
 | #112 | CI/CD final evidence | Nova Kurul | Joanelis Rivera Matos | #124 | Merged 2026-11-24 (Comment review, no approval) |
 | #113 | Final defect review summary | Hamza Bashar | Khaja Shabbir Ahmed | — | Not started |
-| #114 | Final risk register / residual risks | Khaja Shabbir Ahmed | Hamza Bashar | #125 | Approved by Hamza |
+| #114 | Final risk register / residual risks | Khaja Shabbir Ahmed | Hamza Bashar | #125 | Merged 2026-12-02 (last update merged before Hamza's re-check) |
 | #115 | Observability evidence | Nova Kurul | Joanelis Rivera Matos | #124 | Merged 2026-11-24 (Comment review, no approval) |
 | #116 | Runbook / operational readiness | Sydel Ugwu | Nova Kurul | #128 | In review |
 | #117 | Operational failure / recovery notes | Hamza Bashar | Khaja Shabbir Ahmed | #127 | In review |
@@ -29,7 +29,7 @@ Every deliverable has a GitHub Issue; the issue and its merged, reviewed PR are 
 | #120 | Traceability update | Khaja Shabbir Ahmed | Hamza Bashar | — | After the other A6 PRs merge |
 | #121 | Final workflow traceability evidence | Khaja Shabbir Ahmed | Hamza Bashar | — | After the other A6 PRs merge |
 | #122 | Final presentation materials | Joanelis Rivera Matos | Sydel Ugwu | — | Draft on a branch; no PR yet |
-| #123 | Cycle 2 maturity target disposition | Khaja Shabbir Ahmed | Hamza Bashar | #125 | Approved by Hamza |
+| #123 | Cycle 2 maturity target disposition | Khaja Shabbir Ahmed | Hamza Bashar | #125 | Merged 2026-12-02 (last update merged before Hamza's re-check) |
 
 ### Part 2 — Cycle 2 maturity targets
 
@@ -131,5 +131,5 @@ A task is complete when it meets the team **Definition of Done** in `docs/team/w
 | 2026-10-21 | TASK-103..105 | Linked to API-001..003 | API contracts merged | PR #23 |
 | 2026-10-21 | TASK-110, TASK-111 | Added role-check task and framework/transport decision task | ADR-001 and API-005 | ADR-001 |
 | 2026-10-21 | A2 items | Statuses recorded as Done / not completed from repository evidence | Keep tagged statuses accurate (A1 feedback) | This file |
-| 2026-12-02 | Part 1, Part 2 | #124 merged (MT-01, MT-02 Done); #127–#130 opened; #125 approved | Review CRF-031 | PRs #124–#130 |
+| 2026-12-02 | Part 1, Part 2 | #124 merged (MT-01, MT-02 Done); #127–#130 opened; #125 merged | Review CRF-031 | PRs #124–#130 |
 | 2026-11-24 | All | Statuses for A3, A4 and A5 brought up to date (the file had not been updated since A3); A6 deliverables (#105–#123) and Cycle 2 targets MT-01..MT-10 added | A6 gate; statuses must be accurate when tagged | Issues #105–#123, PR #125 |
