@@ -34,7 +34,7 @@ The release is only supported under these conditions. If any of them is not true
 | FM-07 | Invalid input | Missing fields, whitespace, malformed JSON | HTTP `400 VALIDATION_ERROR` listing every missing field; `WARN SUBMISSION_REJECTED` | Request refused; nothing stored | Fix the request body | FT-002 step 3; `CampusConnectAppSubmitTest` |
 | FM-08 | Unknown status value | `{"newStatus":"DONE"}` | HTTP `400`, but the message says "Target status must not be null" | Request refused; status unchanged | Use `IN_PROGRESS` or `RESOLVED`. The message is misleading; new finding, recorded here as FM-08 | Verified |
 | FM-09 | Invalid transition or unknown request | Resolved → Open; an ID that does not exist | `409 INVALID_TRANSITION` or `404 NOT_FOUND`; `WARN TRANSITION_REJECTED` | Request refused; status unchanged | None needed; this is correct behaviour | FT-002 steps 9, 10; `RequestStatusTest` |
-| FM-10 | Wrong HTTP method on the status route | `POST` instead of `PATCH` | `404 Endpoint not found` (not `405`) | Request refused | Use `PATCH` | Verified; CRF-024 (deferred) |
+| FM-10 | Wrong HTTP method on the status route | `POST` instead of `PATCH` | `404 Endpoint not found` (not `405`) | Request refused | Use `PATCH` | Verified; CRF-024 (accepted, #132 review) |
 | FM-11 | Audit log lost | The terminal is closed, or output was not saved | No record of what happened | Events cannot be investigated afterwards | Start with output saved: `... --serve 8080 \| tee campusconnect.log` | From code: the log only goes to the console |
 | FM-12 | Memory grows over a long run | Many requests over a long time | Slower responses; eventually out of memory | Server stops (then FM-04) | Restart | From code: every request and every log entry is kept in memory with no limit. Not a risk for a demo |
 | FM-13 | Slow request blocks others | One slow client | Other requests wait | Delay only | None needed for one user (OA-05) | From code: the JDK server's default handler runs on one thread |
@@ -95,3 +95,4 @@ These runs were done by Claude in a sandbox while drafting this file and are not
 |---|---|
 | 2026-12-01 | First version (#117) |
 | 2026-12-02 | Review fixes: FM-08 cited as its own finding; basis moved to `187f385` (#127 review) |
+| 2026-12-02 | FM-10: CRF-024 now Accepted (#132 review) |
