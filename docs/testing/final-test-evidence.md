@@ -24,7 +24,7 @@ The A5 assessment asked for "one authoritative release manifest" linking the cod
 2. FT-101 and FT-102 are run again on the new `main` commit and recorded here;
 3. this manifest, `defect-review.md` and the release notes are updated before the tag.
 
-A document-only merge after `180a07a` does not need a re-run, but must be listed in the manifest before tagging.
+A document-only merge after `180a07a` does not need a re-run. This file cannot list its own merge or later ones; every merge after `180a07a` is listed in the workflow traceability (PR #121), and the tag check is: `git diff 180a07a <tag> -- src pom.xml .github` must be empty.
 
 ## Summary
 
@@ -127,7 +127,7 @@ level=WARN  | event=ROLE_DENIED          | role=STAFF   | requestId=N/A      | o
 |---|---|---|---|
 | FT-OBS-01 | Status-route errors include an empty `"missingFields":[]` | Steps 6, 9, 10, 17 | Cosmetic (accepted, `defect-review.md`) |
 | FT-OBS-02 | List uses `id`/`summary`/`status`; other responses use `requestId`/`description`/`requestStatus` | Steps 2 and 4 | Client handles two sets of names (accepted) |
-| FT-OBS-03 | **New:** a request to an unknown endpoint is refused but not logged | Step 14: 17 requests, 16 audit lines | An operator cannot see probing or client mistakes on unknown routes. Recorded for `failure-recovery-notes.md` and the observability plan |
+| FT-OBS-03 | **New:** a request that matches no route (unknown path or wrong method) is refused but not logged | Step 14: 17 requests, 16 audit lines; the `404` path at `CampusConnectApp.java:159` returns without logging | An operator cannot see probing or client mistakes on unknown routes. Recorded for `failure-recovery-notes.md` and the observability plan |
 | FT-OBS-04 | An unknown status value is logged as `TRANSITION_REJECTED`, not as a validation failure | Step 13 log line | Same cause as RF-07 |
 
 ## FT-103 — Restart (Operational)
@@ -156,7 +156,7 @@ The run reported two warnings, which do not affect the result but should be fixe
 
 | Warning | Effect | Next Action |
 |---|---|---|
-| Node.js 20 is deprecated; `actions/checkout@v3` and `actions/setup-java@v3` are forced to run on Node.js 24 | None today | Update to `actions/checkout@v4` and `actions/setup-java@v5` (already listed as a CI limitation since A4) |
+| Node.js 20 is deprecated; `actions/checkout@v3` and `actions/setup-java@v3` are forced to run on Node.js 24 | None today | Update to `actions/checkout@v5` and `actions/setup-java@v5`. First recorded as a CI limitation in the A4 `ci-evidence.md` (tag `a4-construction-integration`, line 96); that row was dropped when PR #99 replaced the file |
 | `setup-java` v3 is deprecated and will no longer receive updates | None today; a future runner change could break the build | Same |
 
 CI builds from a clean checkout with JDK 17 and runs `mvn -B package` and `mvn test` on every pull request to `main` and every push to `main` (`.github/workflows/ci.yml`, unchanged since PR #72).
@@ -194,7 +194,7 @@ CampusConnect has no AI feature, so there is no model behaviour to test. AI vali
 | Postmortem and failure notes (#109, #117) | Reviewed by Khaja against PRs, tags and code | A wrong cross-reference (FT-OBS-03 cited before it existed) |
 | Failure-mode and CRF-006/CRF-007 reproductions | Labelled as Claude's runs, not graded evidence; the negative tests were repeated by Hamza in FT-102 | — |
 
-Every AI-assisted change is in `docs/ai/ai-use-log.md` with the human check. In each case above, the human review found errors the AI draft contained, which is why no AI-drafted claim was merged without it.
+Every AI-assisted change is in `docs/ai/ai-use-log.md` with the human check. In two of the five, the human review found errors in the AI draft, and every AI-assisted item in this table was reviewed before it merged. That is not true of the whole repository: #99 merged with no review and #124 with a comment only (R-021).
 
 ## Acceptance Criteria Coverage on the Final Commit
 
@@ -237,3 +237,4 @@ Every AI-assisted change is in `docs/ai/ai-use-log.md` with the human check. In 
 |---|---|
 | 2026-11-10 | A5 final test evidence (#83), FT-001..FT-004 on `321aef6` |
 | 2026-12-03 | A6 final test evidence (#111): release manifest, FT-101..FT-106 on `180a07a`, negative tests, regression and AI validation |
+| 2026-12-03 | #133 review: CI action versions corrected to v5; A4 source cited for the CI limitation; FT-106 conclusion limited to what the table shows; FT-OBS-03 wording; manifest points to #121 for later merges |
