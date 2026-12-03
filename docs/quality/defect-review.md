@@ -1,158 +1,170 @@
 # Defect Review
 
 **Owner:** Hamza Bashar (Quality & Review Lead) · **Backup / Reviewer:** Khaja Shabbir Ahmed
-**Gate:** A5 — Cycle 1 Release · **Tracking issue:** #85 (Defect Review Summary)
-**Last updated:** 2026-11-10 · **Status as of:** `main` at `3c579b4`
+**Gate:** A6 — Final Cycle 2 Release · **Tracking issues:** #113 (A6 final defect review), #85 (A5)
+**Last updated:** 2026-12-02 · **Status as of:** `main` at `88df11e`
+
+This is the final defect review for the course. Every defect found in Cycle 1 and Cycle 2 has a final disposition, an owner and, where it was fixed, the test or check that proves it stays fixed. The A5 version of this file (`7a6efe2`) is replaced; its history is kept in git.
 
 ## Review Scope
 
-**Review Date:** 2026-11-10
-**Review Period / Gate:** A4 (construction) through A5 (Cycle 1 release), 2026-10-29 to 2026-11-10
-**Defects Reviewed:** 31 — runtime findings RF-01..RF-06 and code review findings CRF-001..CRF-025
-
-The team did not keep a separate `DEF-###` log in Cycle 1. Defects were recorded where they were found, and this review uses those IDs instead of renumbering them:
+**Review date:** 2026-12-02
+**Period:** A4 (2026-10-29) to A6 (2026-12-02)
+**Code reviewed:** application code on `main` is unchanged since `e9f93e6` (PR #97, 2026-11-10). Every merge since then changed documents only. The test results below therefore apply to the current `main`.
+**Defects reviewed:** 38
 
 | ID range | What it is | Where it is recorded |
 |---|---|---|
-| RF-01..RF-06 | Runtime findings from local builds and HTTP checks | [`known-limitations.md`](../release/known-limitations.md), `test-evidence/2026-10-29-local-test-runs.md` |
-| CRF-001..CRF-023 | Code review findings from A4 pull request reviews | [`code-review-a4.md`](../reviews/code-review-a4.md) and the review threads on PRs #56, #58, #62, #66, #74 |
-| CRF-024, CRF-025 | Code review findings from A5 reviews | Review threads on PR #97 (CRF-024) and PR #95 (CRF-025) |
+| RF-01..RF-06 | Runtime findings from local builds and HTTP checks (A4) | [`known-limitations.md`](../release/known-limitations.md), `test-evidence/2026-10-29-local-test-runs.md` |
+| RF-07 | Runtime finding from the A6 failure-mode check | [`failure-recovery-notes.md`](../operations/failure-recovery-notes.md) (FM-08) |
+| CRF-001..CRF-023 | Code review findings (A4) | [`code-review-a4.md`](../reviews/code-review-a4.md); PRs #56, #58, #62, #66, #74 |
+| CRF-024, CRF-025 | Code review findings (A5) | PR #97 (CRF-024), PR #95 (CRF-025) |
+| CRF-026..CRF-031 | Document review findings (A5–A6) | PRs #100 (CRF-026, CRF-027), #104 (CRF-028), #125 (CRF-029, CRF-030), #126 (CRF-030, CRF-031) |
 
-Not counted as defects: known limitations LIM-001..LIM-010 (accepted or deferred scope, not faults) and architecture review findings ARF-001..ARF-003 (A3, see `architecture-review.md`).
+Not counted as defects: known limitations LIM-001..LIM-010, which are accepted scope rather than faults, and the A5 test observations FT-OBS-01 and FT-OBS-02 (see Observations).
 
-A finding is **Closed** only when the fix is on `main`. A fix that sits in an approved but unmerged pull request is still **Open**.
+### Disposition Rules
+
+| Disposition | Meaning |
+|---|---|
+| **Fixed** | The fix is on `main` and a test, inspection or check proves it |
+| **Deferred** | Not fixed on `main`. Has an owner, impact, reproduction evidence and an acceptance criterion for closing it |
+| **Accepted** | Left as is for this release on purpose; impact is low and stated |
+| **Removed from scope** | The defective artifact never reached `main`, so the defect is not in the release |
+| **Open** | Fixed on a branch, or not yet fixed, with the release still to be tagged |
+
+A fix in an approved but unmerged pull request is **not** Fixed.
 
 ## Defect Summary
 
 | Measure | Count |
 |---|---:|
-| Total defects reviewed | 31 |
-| Open | 10 |
-| Closed | 19 |
-| Deferred | 2 |
-| Critical / High | 0 Critical, 4 High (RF-01, RF-02, CRF-006, CRF-007) |
+| Total defects reviewed | 38 |
+| Fixed | 21 |
+| Deferred | 9 |
+| Accepted | 2 |
+| Removed from scope | 3 |
+| Open | 3 |
+| Critical | 0 |
+| High | 4: RF-01, RF-02 (Fixed); CRF-006, CRF-007 (Deferred, cannot be triggered by the released code) |
 
-Of the 4 High defects, RF-01 and RF-02 are closed on `main`. CRF-006 and CRF-007 are fixed in PR #95, which is approved but not merged.
+Five of the nine deferred defects wait on one pull request, #95 (approved, merge conflict in `ai-use-log.md`), three wait on #56 (ADR-0003), and CRF-008 needs a design decision. The three open defects are document findings that are fixed in #126, or still to be fixed in `traceability.md`.
 
-Of the 10 open defects, 9 have a fix waiting in an unmerged pull request (#56 or #95). Only CRF-025 has no fix yet.
+## Final Disposition of Each Defect
 
-### Disposition of Each Defect
-
-| ID | Summary | Severity | Status | Owner | Disposition / Mitigation |
+| ID | Summary | Severity | Disposition | Owner | Evidence / Regression Proof |
 |---|---|---|---|---|---|
-| RF-01 | Build failed: 74 compile errors in `CampusConnectApp.java` | High | Closed | Khaja Shabbir Ahmed | Fixed in PR #67; CI passes on `main` |
-| RF-02 | `GET /api/requests` returned a count, not the requests | High | Closed | Joanelis Rivera Matos | Fixed in PR #76; HTTP list check in `CampusConnectAppRoleTransportTest` |
-| RF-03 | Value with an escaped quote was cut off; invalid JSON | Medium | Closed | Khaja Shabbir Ahmed | PR #67; test `quotesAndBackslashesInFieldsArePreserved` |
-| RF-04 | Validation-error response was not valid JSON | Medium | Closed | Khaja Shabbir Ahmed | PR #67; test `missingFieldsReturn400ListingEveryMissingField` |
-| RF-05 | Submit response left out `submittedAt` and `description` | Medium | Closed | Khaja Shabbir Ahmed | PR #67; test `validSubmissionReturns201WithSystemAssignedIdStatusAndTime` |
-| RF-06 | `?role=` read only as the first query parameter; role allowed in the URL | Low | Closed | Khaja Shabbir Ahmed | Issue #96, PR #97 (merged `e9f93e6`) |
-| CRF-001 | Status endpoint accepted `POST` as well as `PATCH` | Medium | Open | Sydel Ugwu | Code fixed on `main` (#97). ADR-0003 text fixed in `47b4379`, but PR #56 is not merged |
-| CRF-002 | Invalid transition listed as "409 / 400" in ADR-0003 | Low | Open | Sydel Ugwu | ADR fixed in `47b4379` (PR #56, not merged). Code on `main` already returns `409` |
-| CRF-003 | `?role=` fallback puts the role in URLs and logs | Medium | Open | Sydel Ugwu | Code fixed on `main` (#97). ADR text waits on PR #56 |
-| CRF-004 | Staff-submit rule left open in ADR-0003 | Low | Open | Sydel Ugwu | ADR fixed in `47b4379` (PR #56, not merged). Code denies staff; test `staffOrMissingRoleCannotSubmit` |
-| CRF-005 | ADR-0003 said "Verified" before tests ran | Low | Open | Sydel Ugwu | ADR fixed in `47b4379` (PR #56, not merged) |
-| CRF-006 | `save` silently replaced a request with the same ID | High | Open | Sydel Ugwu | Fixed in PR #95 (`00879c7`, approved, not merged). On `main`, IDs come only from `nextRequestId()`, so no caller can trigger it today |
-| CRF-007 | `clear()` on the production interface could wipe all requests | High | Open | Sydel Ugwu | Removed in PR #95 (not merged). On `main`, no production code calls `clear()` |
-| CRF-008 | Data Layer generates IDs; API-001 says the Logic Layer does | Low | Deferred | Sydel Ugwu | Behaviour is correct; code and document disagree. Cycle 2: move the code or update API-001 |
-| CRF-009 | `synthetic` is always `true`, so the REQ-004 test cannot fail | Low | Closed | Khaja Shabbir Ahmed | REQ-004 is now verified by inspection: TC-011 run on `e9f93e6`, Pass (RUN-010, PR #100) |
-| CRF-010 | Missing Data Layer tests: unknown / `null` / blank ID, empty list, duplicate save | Medium | Open | Sydel Ugwu | 3 tests added in PR #95 (not merged) |
-| CRF-011 | Rejected-transition test labelled with a success criterion | Low | Closed | Sydel Ugwu | The mislabelled `test-strategy.md` was in PR #62, which never merged. `main` has the correct labels |
-| CRF-012 | Student-denied test mapped to a code-review criterion | Low | Closed | Sydel Ugwu | Same as CRF-011 |
-| CRF-013 | "Implemented & Passing" claims with no evidence linked | Low | Closed | Sydel Ugwu | Same as CRF-011; `test-strategy.md` on `main` does not report completed tests |
-| CRF-014 | Missing Logic Layer tests (list content, empty list, state after changes, unknown ID) | Medium | Open | Sydel Ugwu, Hamza Bashar | Backward and same-status moves covered by `RequestStatusTest` (#73). The rest are in `Cycle1AcceptanceTest` in PR #95 (not merged) |
-| CRF-015..CRF-019 | Out-of-date statements in the risk register and known limitations (5 findings) | Low | Closed | Khaja Shabbir Ahmed | Fixed in `38ba88a`; merged in PR #66 |
-| CRF-020..CRF-022 | Missing PRs and wrong owners in traceability (3 findings) | Low | Closed | Khaja Shabbir Ahmed | Fixed in `fef4b2a`, `a99c99a`; merged in PR #74 |
-| CRF-023 | Code on `main` did not match ADR-0003 (`POST`, `?role=`) | Medium | Closed | Khaja Shabbir Ahmed | PR #97; `CampusConnectAppRoleTransportTest` (5 tests) |
-| CRF-024 | Wrong method on the status route returns `404`, not `405` | Low | Deferred | Khaja Shabbir Ahmed | Request is still refused, only the code differs. Deferred to Cycle 2 |
-| CRF-025 | `Cycle1AcceptanceTest` calls the services directly, not over HTTP | Low | Open | Sydel Ugwu | Raised on PR #95. HTTP behaviour is covered separately by `CampusConnectAppSubmitTest` and `CampusConnectAppRoleTransportTest` |
+| RF-01 | Build failed: 74 compile errors in `CampusConnectApp.java` | High | Fixed | Khaja Shabbir Ahmed | PR #67. CI builds every PR and push to `main`; `mvn test` 36/36 on `981e2aa` (2026-12-01) |
+| RF-02 | `GET /api/requests` returned a count, not the requests | High | Fixed | Joanelis Rivera Matos | PR #76. Test `headerRoleWorksWithAnyQueryParameters`; FT-002 step 4 |
+| RF-03 | Value with an escaped quote was cut off; invalid JSON | Medium | Fixed | Khaja Shabbir Ahmed | PR #67. Test `quotesAndBackslashesInFieldsArePreserved` |
+| RF-04 | Validation-error response was not valid JSON | Medium | Fixed | Khaja Shabbir Ahmed | PR #67. Test `missingFieldsReturn400ListingEveryMissingField` |
+| RF-05 | Submit response left out `submittedAt` and `description` | Medium | Fixed | Khaja Shabbir Ahmed | PR #67. Test `validSubmissionReturns201WithSystemAssignedIdStatusAndTime` |
+| RF-06 | Role could be passed in the URL (`?role=`) | Low | Fixed | Khaja Shabbir Ahmed | PR #97. Tests `roleInQueryStringIsIgnored`, `roleInQueryStringCannotSubmit`; FT-002 step 11 |
+| RF-07 | Unknown status value (`"DONE"`) returns 400 with the message "Target status must not be null" | Low | Accepted | Hamza Bashar (reported) | Request is correctly refused and status unchanged; only the message is wrong. Reproduced 2026-12-01 (FM-08) |
+| CRF-001 | Status endpoint accepted `POST` as well as `PATCH` | Medium | Fixed (code) | Khaja Shabbir Ahmed | PR #97. Test `statusChangeWithPostIsRejectedAndStatusUnchanged`. ADR-0003 text waits on #56 |
+| CRF-002 | Invalid transition listed as "409 / 400" in ADR-0003 | Low | Deferred | Sydel Ugwu | ADR fixed in `47b4379`, PR #56 not merged. Code returns `409` (FT-002 step 9) |
+| CRF-003 | Role in the URL leaks into history and logs | Medium | Fixed (code) | Khaja Shabbir Ahmed | PR #97 (same tests as RF-06). ADR-0003 text waits on #56 |
+| CRF-004 | Staff-submit rule left open in ADR-0003 | Low | Deferred | Sydel Ugwu | ADR fixed in `47b4379`, PR #56 not merged. Code denies staff: test `staffOrMissingRoleCannotSubmit` |
+| CRF-005 | ADR-0003 said "Verified" before tests ran | Low | Deferred | Sydel Ugwu | ADR fixed in `47b4379`, PR #56 not merged |
+| CRF-006 | `save` silently replaces a request with the same ID | High | Deferred (mitigated) | Sydel Ugwu | See Deferred Defects |
+| CRF-007 | `clear()` on the production interface can wipe all requests | High | Deferred (mitigated) | Sydel Ugwu | See Deferred Defects |
+| CRF-008 | Data Layer generates IDs; API-001 says the Logic Layer does | Low | Deferred | Sydel Ugwu | Behaviour is correct; code and contract disagree |
+| CRF-009 | `synthetic` is always `true`, so the REQ-004 test cannot fail | Low | Fixed | Khaja Shabbir Ahmed | REQ-004 verified by inspection instead: TC-011, Pass (RUN-010, PR #100) |
+| CRF-010 | Missing Data Layer tests: unknown / `null` / blank ID, empty list, duplicate save | Medium | Deferred | Sydel Ugwu | 3 tests in PR #95, not merged |
+| CRF-011 | Rejected-transition test labelled with a success criterion | Low | Removed from scope | Sydel Ugwu | The file was in PR #62, which never merged; `test-strategy.md` on `main` is correct |
+| CRF-012 | Student-denied test mapped to a code-review criterion | Low | Removed from scope | Sydel Ugwu | Same as CRF-011 |
+| CRF-013 | "Implemented & Passing" claims with no evidence linked | Low | Removed from scope | Sydel Ugwu | Same as CRF-011 |
+| CRF-014 | Missing Logic Layer tests (list content, empty list, state after changes, unknown ID) | Medium | Deferred | Sydel Ugwu, Hamza Bashar | Backward and same-status moves covered by `RequestStatusTest` (#73); the rest in `Cycle1AcceptanceTest` (#95, not merged). Covered manually by FT-002 steps 1, 4, 10, 12 |
+| CRF-015..CRF-019 | Out-of-date statements in the risk register and known limitations (5) | Low | Fixed | Khaja Shabbir Ahmed | `38ba88a`, PR #66 |
+| CRF-020..CRF-022 | Missing PRs and wrong owners in traceability (3) | Low | Fixed | Khaja Shabbir Ahmed | `fef4b2a`, `a99c99a`, PR #74 |
+| CRF-023 | Code did not match ADR-0003 (`POST`, `?role=`) | Medium | Fixed | Khaja Shabbir Ahmed | PR #97; `CampusConnectAppRoleTransportTest` (5 tests) |
+| CRF-024 | Wrong method on the status route returns `404`, not `405` | Low | Accepted | Khaja Shabbir Ahmed | Request is still refused (FM-10, reproduced 2026-12-01). Changing it would touch the HTTP contract for no user benefit in this release |
+| CRF-025 | `Cycle1AcceptanceTest` calls the services, not HTTP | Low | Deferred | Sydel Ugwu | Belongs to #95; HTTP paths covered by `CampusConnectAppSubmitTest`, `CampusConnectAppRoleTransportTest` and FT-002 |
+| CRF-026 | Traceability said #83 and #85 had no PR | Low | Fixed | Khaja Shabbir Ahmed | PR #104 |
+| CRF-027 | Traceability did not cite the TC-013 run (FT-002) | Low | Fixed | Khaja Shabbir Ahmed | PR #104; `traceability.md` cites FT-002 |
+| CRF-028 | Traceability still shows #89 as "Open (approved)" after #103 merged | Low | Open | Khaja Shabbir Ahmed | `traceability.md` lines 90 and 116 on `88df11e` |
+| CRF-029 | Maturity summary not updated after #124 merged | Low | Fixed | Khaja Shabbir Ahmed | PR #125 |
+| CRF-030 | Owners of MT-03, MT-07, MT-09 differed between files | Low | Open | Khaja Shabbir Ahmed | Fixed in `cycle2-maturity-summary.md` (#125); the matching `task-plan.md` and `re-estimation.md` are in #126 (approved, not merged) |
+| CRF-031 | Task plan showed #124 work as "In review" after it merged | Low | Open | Khaja Shabbir Ahmed | Fixed in #126 (approved, not merged) |
+
+## Deferred Defects
+
+The A5 assessment asked that open fixes be resolved or explicitly deferred "with issue owner, impact, reproduction evidence and acceptance criterion". These are the deferred defects in that form.
+
+| ID | Owner | Impact if It Happened | Why It Cannot Happen in This Release | Reproduction Evidence | Acceptance Criterion to Close |
+|---|---|---|---|---|---|
+| CRF-006 | Sydel Ugwu | A request is silently replaced by another with the same ID; the first is lost | The only production call to `save` is in `SupportRequestService` (line 101), with an ID from `nextRequestId()`, which never repeats in one run | Calling `save` twice with `REQ-1001` on the `main` code leaves 1 request, titled with the second one (reproduced 2026-12-02) | PR #95 merged; test `saveRejectsDuplicateRequestIdWithoutOverwritingExistingRecord` passes in CI on `main` |
+| CRF-007 | Sydel Ugwu | Any caller can delete every request | No production code calls `SupportRequestRepository.clear()` | Calling `clear()` on the `main` code leaves 0 requests (reproduced 2026-12-02) | PR #95 merged; `clear()` gone from the interface |
+| CRF-010 | Sydel Ugwu | Edge cases in the Data Layer are untested | Covered manually: FT-002 steps 1 (empty list) and 10 (unknown ID) | No automated test on `main` for unknown / `null` / blank ID or duplicate save | PR #95 merged; 3 repository tests pass in CI |
+| CRF-014 | Sydel Ugwu, Hamza Bashar | Logic Layer list behaviour has no automated test | Covered manually by FT-002 steps 1, 4, 10, 12 | — | PR #95 merged; `Cycle1AcceptanceTest` passes in CI |
+| CRF-025 | Sydel Ugwu | Acceptance test skips the HTTP layer | HTTP behaviour is tested separately (13 HTTP tests) | — | An acceptance test over HTTP (future work) |
+| CRF-002, CRF-004, CRF-005 | Sydel Ugwu | ADR-0003 (transport and simulated role) is not on `main`, so the release has no decision record for these choices | The code behaves as the reviewed ADR says (RF-06, CRF-023 tests) | — | PR #56 merged |
+| CRF-008 | Sydel Ugwu | Code and API-001 disagree on which layer assigns IDs | Behaviour is correct either way | — | Move ID generation, or update API-001 |
+
+The reproductions of CRF-006 and CRF-007 were run by Claude on a local build of the `main` source with a short Java program, while drafting this file. They show the defects are real on `main`, not that they can be reached through the released HTTP API.
+
+## Observations (Not Counted)
+
+| ID | Observation | Disposition |
+|---|---|---|
+| FT-OBS-01 | Error responses on the status route include an empty `"missingFields":[]` | Accepted; cosmetic |
+| FT-OBS-02 | The list uses `id`, `summary`, `status`; submit and status responses use `requestId`, `description`, `requestStatus` | Accepted; a client must handle both. Future work |
 
 ## Defect Distribution
 
 | Category | Defect IDs | Count | Observation |
 |---|---|---:|---|
-| Implementation (Presentation Layer) | RF-01..RF-06, CRF-023, CRF-024 | 8 | All in `CampusConnectApp.java`. Most came from JSON built and parsed by hand |
-| Implementation (Data Layer) | CRF-006, CRF-007 | 2 | Both are data-loss paths in the repository; both High |
-| Interface contract / architecture | CRF-001..CRF-004, CRF-008 | 5 | ADR-0003 and the code each disagreed with `api-contracts.md` |
-| Test gaps | CRF-009, CRF-010, CRF-014, CRF-025 | 4 | Success paths were tested first; empty, unknown and duplicate cases came later |
-| Evidence and documentation accuracy | CRF-005, CRF-011..CRF-013, CRF-015..CRF-022 | 12 | Largest group. Documents claimed more than the evidence showed, or were out of date after a merge |
+| Presentation Layer | RF-01..RF-07, CRF-023, CRF-024 | 9 | All in `CampusConnectApp.java`; RF-01, RF-03..RF-05 from hand-written JSON |
+| Data Layer | CRF-006, CRF-007, CRF-008 | 3 | Both High defects; all three wait on Data Layer work |
+| Interface contract / ADR | CRF-001..CRF-005 | 5 | Code is fixed; the ADR is not on `main` |
+| Test gaps | CRF-009, CRF-010, CRF-014, CRF-025 | 4 | Edge cases came after success paths |
+| Document accuracy | CRF-011..CRF-013, CRF-015..CRF-022, CRF-026..CRF-031 | 17 | Largest group; mostly documents going out of date after another PR merged |
+
+## Trend
+
+| Gate | New Defects | Highest Severity | Kind |
+|---|---:|---|---|
+| A4 | 29 (RF-01..RF-06, CRF-001..CRF-023) | High (4) | Build, behaviour, contract and test gaps |
+| A5 | 2 (CRF-024, CRF-025) | Low | Small contract and test-scope points |
+| A6 | 7 (RF-07, CRF-026..CRF-031) | Low | One misleading message; six document-currency findings |
+
+No High defect has been found since 2026-10-29. Since A5, almost every new finding is about documents going out of date when another pull request merges, not about the code. Six of seven A6 findings are of this kind.
 
 ## Recurring Patterns
 
-| Pattern | Supporting Defects / Evidence | Engineering Significance |
+| Pattern | Evidence | Significance |
 |---|---|---|
-| Documents state something that is not true on `main` | CRF-005, CRF-013, CRF-015..CRF-017; risk R-023 | Readers cannot trust a status without checking the code. This is 12 of 31 findings |
-| Hand-written JSON | RF-01, RF-03, RF-04, RF-05; risk R-022 | Four defects from one design choice in one file |
-| Code and contract drift apart | CRF-001, CRF-003, CRF-008, CRF-023 | The contract was written first and not re-checked when code changed |
-| Fixes approved but not merged | 9 of the 10 open defects wait on PR #56 or PR #95 | The defect is solved on a branch, but the release does not contain the fix |
-| Code reached `main` before its review finished | A4: PRs #57 and #58 through #61 (R-020); PR #67 merged into #61 without its own review; PR #68 (R-021). A5: PR #99 merged without a review; the last update to PR #98 merged before the re-review | CRF-006..CRF-010 applied to merged code and needed a second PR. The pattern continued into A5 |
-
-## Contributing Factors
-
-| Contributing Factor | Supporting Evidence | Effect |
-|---|---|---|
-| No CI until 2026-10-29 (R-019) | RF-01: a branch with 74 compile errors was opened as a PR | Build failures were found by hand |
-| No branch protection | `ci-evidence.md` (A4); PR #75 merged while changes were requested | Review and CI are team practice, not enforced |
-| Stacked pull requests (R-020) | #61 contained #57 and #58 | Unreviewed code merged with reviewed code |
-| Work finished close to the deadline | Most A4 PRs opened and merged on 2026-10-29; A5 PRs on 2026-11-09/10 | Little time between review and merge; fixes left on branches |
-| Every PR edits `ai-use-log.md` | Merge conflicts on PRs #62, #66, #95 | Approved PRs stall on a conflict that has nothing to do with the change |
-
-## Defect Escape Analysis
-
-| Defect ID | Detected At | Earlier Detection Opportunity | Improvement |
-|---|---|---|---|
-| RF-01 | Reviewer's local `mvn test` on PR #61 | Author's own build before opening the PR; CI | CI on every PR (in place since PR #72) |
-| RF-02 | Local HTTP check on PR #61 (RUN-005), before merge. #61 merged with the defect still in it; fixed later in PR #76 | A test for AC-REQ-002-01 in the PR; holding the merge until the finding was fixed | Each acceptance criterion gets a test in the same PR as the code |
-| CRF-006, CRF-007 | Review of PR #58, after the code was already on `main` | Review before merge | Do not stack PRs; merge only after approval (QA-002) |
-| CRF-023 | Re-review of PR #56 | When the ADR changed, check the code in the same PR | A contract or ADR change lists the code it affects |
-| RF-06 | HTTP check in A4, fixed in A5 | A test with more than one query parameter | Closed by removing the feature (#97) |
-
-## Quality Strengths
-
-| Strength | Supporting Evidence | Why It Matters |
-|---|---|---|
-| No defect was found by a user or in the demo | All 31 were found by review, local runs or tests | Defects were caught before release |
-| Reviewers ran the code | Local `mvn test` on PRs #62 and #95; RUN-001..RUN-009 | Findings were based on results, not on reading alone |
-| Fixes came with tests | PR #67 (8 tests, `CampusConnectAppSubmitTest`), PR #97 (5 tests), PR #95 (5 tests, not merged) | A fixed defect stays fixed |
-| Findings have IDs and an outcome | `code-review-a4.md`, `known-limitations.md` | Each defect can be followed from finding to fix |
-| CI now runs on every PR and on `main` | `.github/workflows/ci.yml`; 36 tests on `main` | A broken build is now a visible failed check |
+| Fixes approved but not merged | 9 deferred defects wait on #95 and #56; unchanged since A5 | The largest single quality gap in the final release, and the third A5 condition not yet met |
+| Documents restate the status of other PRs | CRF-026..CRF-031 | Every merge makes several documents stale; reviews keep catching it |
+| Hand-written JSON | RF-01, RF-03..RF-05 | Fixed and tested, but the design choice remains (R-022) |
 
 ## Improvement Actions
 
-| Action ID | Improvement | Evidence / Driver | Owner | Target | Status |
-|---|---|---|---|---|---|
-| QA-001 | Merge PR #95 (after its `ai-use-log.md` conflict is fixed) and PR #56, or record them as deferred | 9 open defects wait on them | Sydel Ugwu | Before the final A5 baseline | Open |
-| QA-002 | Turn on branch protection for `main`: one approval and a passing CI check | R-020, R-021; no branch protection | Joanelis Rivera Matos | Start of Cycle 2 | Open |
-| QA-003 | Replace hand-written JSON with a library, or keep it in one tested helper | RF-01, RF-03..RF-05; R-022 | Sydel Ugwu | Cycle 2 | Open |
-| QA-004 | Run TC-011 (synthetic-data inspection) and record the result | CRF-009 | Khaja Shabbir Ahmed | Before the final A5 baseline | Done (RUN-010, PR #100) |
-| QA-005 | Status claims in documents name a `main` commit or a PR | CRF-005, CRF-013, CRF-015..CRF-017; R-023 | Hamza Bashar | Cycle 2, checked in review | Open |
-| QA-006 | Decide CRF-008 (ID generation) and CRF-024 (`405` vs `404`) and update code or contract | Deferred defects | Sydel Ugwu, Khaja Shabbir Ahmed | Cycle 2 | Open |
+Actions from the A5 review (QA-) and the postmortem (PM-), with their status at this review.
 
-## Engineering Evidence to Update
-
-| Finding / Defect | Artifact / Evidence | Required Update | Owner | Status |
-|---|---|---|---|---|
-| CRF-006, CRF-007, CRF-010, CRF-014 | `docs/release/assignment5-release-package.md`, `cycle2-handoff.md` | These files describe the fixes and `Cycle1AcceptanceTest` as part of the release; true only after PR #95 merges | Sydel Ugwu | Open |
-| CRF-009 | `test-evidence/2026-10-29-local-test-runs.md` (RUN-010) | Inspection result recorded | Khaja Shabbir Ahmed | Done (PR #100) |
-| CRF-001..CRF-005 | ADR-0003 | Not on `main` until PR #56 merges | Sydel Ugwu | Open |
-| CRF-024, CRF-025 | [`code-review-a4.md`](../reviews/code-review-a4.md) | Index covers CRF-001..CRF-023 only; this file is the record for the A5 findings | Hamza Bashar | Done (recorded here) |
-| All | `docs/quality/defect-log.md` | Still the starter template; Cycle 1 defects are recorded under RF and CRF IDs (see Review Scope) | Hamza Bashar | Open (Cycle 2) |
-
-## Previous Review Actions
-
-This is the first defect review. The closest earlier actions are from the A3 architecture review:
-
-| Action | Status at This Review |
-|---|---|
-| ARA-001..ARA-003 (fixes to `architecture.md`) | Not re-checked in this review; see `architecture-review.md` |
+| Action | Improvement | Owner | Status |
+|---|---|---|---|
+| QA-001 / PM-03 | Merge PR #95 and PR #56, or record them as deferred | Sydel Ugwu | Not done; recorded as deferred above with acceptance criteria |
+| QA-002 / PM-02 | Branch protection: approval, passing CI, dismiss stale approvals | Joanelis Rivera Matos | Not done (MT-04) |
+| QA-003 / PM-07 | JSON library, or one tested parsing helper | Sydel Ugwu | Deferred (future work) |
+| QA-004 | Run TC-011 | Khaja Shabbir Ahmed | Done (RUN-010, PR #100) |
+| QA-005 / PM-05 | Status claims name a commit or PR | All owners | In practice; CRF-026..CRF-031 show reviews enforcing it |
+| QA-006 | Decide CRF-008 and CRF-024 | Sydel Ugwu, Khaja Shabbir Ahmed | Done: CRF-008 deferred, CRF-024 accepted |
+| QA-007 | Fix the RF-07 message to name the invalid value | Unassigned | Future work |
 
 ## Review Conclusion
 
-**Trend:** The findings changed in kind between A4 and A5. A4 found build and behaviour defects (RF-01..RF-05, CRF-006, CRF-007). A5 found only two new defects, both Low (CRF-024, CRF-025). No High defect has been found since 2026-10-29.
+**Final state:** of 38 defects, 21 are fixed on `main` with test or inspection proof, 3 were removed from scope, 2 are accepted, 9 are deferred with owners and acceptance criteria, and 3 document findings are open. No Critical defect was found in the course. The two High defects that remain (CRF-006, CRF-007) are real on `main`, but the released code cannot reach them, and the fix is written, reviewed and approved in PR #95.
 
-**State of the release:** 19 of 31 defects are closed on `main`, including every runtime finding. No Critical defect was found. The two open High defects (CRF-006, CRF-007) are fixed in PR #95 and cannot be triggered by the code on `main` today, but the fix is not in the release until that PR merges.
+**Release judgment:** acceptable for the documented scope, a local demonstration with synthetic data, provided the release notes state that CRF-006 and CRF-007 are deferred. Merging PR #95 before the tag would close 4 deferred defects, including both Highs, at low cost (MT-03, estimated 0.5–2 hours). If it merges, this file must be updated and the tests re-run on the final commit (#111).
 
-**Main weakness:** not the code, but finishing: fixes left on unmerged branches, and documents that describe those fixes as done. QA-001 and QA-005 address this.
-
-**Deferred to Cycle 2:** CRF-008, CRF-024, and the limitations LIM-004..LIM-007 and LIM-009 in `known-limitations.md`.
+**Main lesson:** the code stopped producing serious defects after A4. What did not improve was finishing: an approved fix from A5 is still not merged at the end of A6.
 
 AI assistance in preparing this file is recorded in `docs/ai/ai-use-log.md`.
+
+## Change History
+
+| Date | Change |
+|---|---|
+| 2026-11-10 | A5 defect review (#85) |
+| 2026-12-02 | A6 final defect review (#113): final dispositions, regression proof, deferred-defect criteria, RF-07, CRF-026..CRF-031 |
