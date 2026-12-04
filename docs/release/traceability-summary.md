@@ -1,266 +1,77 @@
 # Release Traceability Summary
 
-<!--
-STARTER KIT GUIDANCE — DELETE BEFORE PHASE-GATE SUBMISSION
+**Owner:** Khaja Shabbir Ahmed (Planning & Process Lead) · **Backup / Reviewer:** Hamza Bashar · **Tracking issue:** #120
 
-This file provides a RELEASE-LEVEL summary of engineering traceability.
-
-It does NOT replace the project's broader traceability artifact:
-
-/docs/planning/traceability.md
-
-The planning traceability file evolves throughout the lifecycle.
-
-This release traceability summary answers a narrower question:
-
-"For the capabilities represented in this release, can we trace important
-requirements through design / architecture, implementation, and verification?"
-
-The summary should help a phase-gate reviewer quickly identify:
-
-- what requirements are represented in the release;
-- how they connect to acceptance criteria;
-- where they are implemented;
-- how they were verified;
-- what evidence remains incomplete;
-- what limitations affect release claims.
-
-Do not manufacture links to make the release appear complete.
-
-A visible traceability gap is stronger engineering evidence than a fictional
-verification reference.
-
-IMPORTANT:
-
-- Everything inside HTML comments is Starter Kit guidance.
-- Remove ALL instructional comments before the applicable phase-gate submission.
-- Examples are guidance only.
--->
+**Post-release record.** At the `a6-final-release` tag this file was still the starter-kit template. It was filled in on 2026-12-04, **after** the tag, and is not part of the tagged release. It summarises the release as tagged; the full detail is in [`traceability.md`](../planning/traceability.md).
 
 ## Release Identification
 
-**Release / Version:**  
-**Git Tag / Commit:**  
-**Release Gate / Milestone:**  
+**Release / Version:** Final Release (Cycle 2)
+**Git Tag / Commit:** `a6-final-release` → `b706888` (merge of PR #131, 2026-12-03); GitHub Release "Final Release"
+**Release Gate / Milestone:** A6 — Final Cycle 2 Release
 
-<!--
-TEAM CONTENT REQUIRED
-
-Identify the exact release represented by this traceability summary.
-
-Use the same release identification as:
-
-/docs/release/release-notes.md
--->
+The application code in the release is unchanged since `e9f93e6` (A5, PR #97); Cycle 2 changed documents only. Final tests ran on `180a07a`, which has the same code.
 
 ## Requirements Coverage
 
-<!--
-TEAM CONTENT REQUIRED
-
-Include requirements relevant to this release.
-
-Do not necessarily include requirements explicitly deferred outside the current
-release unless showing that deferred status is useful.
-
-COLUMN GUIDANCE
-
-Requirement
-Requirement ID from requirements.md.
-
-Acceptance Criteria
-Applicable AC IDs.
-
-Architecture / Design
-Relevant component, API contract, ADR, or other design evidence.
-
-Implementation
-Repository path, module, PR, commit, or other implementation evidence.
-
-Verification
-Test, runtime evidence, review, or other verification evidence.
-
-Release Status
-Suggested values:
-- Verified
-- Implemented / Not Yet Verified
-- Partial
-- Deferred
-- Not Included
-
-Limitation / Gap
-Reference LIM-### or another explicit gap when applicable.
-
-EXAMPLE ONLY:
-
 | Requirement | Acceptance Criteria | Architecture / Design | Implementation | Verification | Release Status | Limitation / Gap |
 |---|---|---|---|---|---|---|
-| REQ-001 | AC-REQ-001-01, AC-REQ-001-02 | API-001, Application Service | `src/workflow/` | Integration verification | Verified | None |
-
-DELETE the example and populate the actual table below.
--->
-
-| Requirement | Acceptance Criteria | Architecture / Design | Implementation | Verification | Release Status | Limitation / Gap |
-|---|---|---|---|---|---|---|
-|  |  |  |  |  |  |  |
+| REQ-001 Student submits a request | AC-REQ-001-01, -02 | API-001; ADR-001 (three layers) | `CampusConnectApp`, `SupportRequestService`; PRs #61, #67 | `CampusConnectAppSubmitTest` (8); FT-102 steps 2, 3, 15, 17 | Verified | LIM-005, LIM-009 |
+| REQ-002 Staff view the list | AC-REQ-002-01..-04 | API-002 | `CampusConnectApp`, `SupportRequestService`; PR #76 | `RoleCheckServiceTest`; HTTP list test; FT-102 steps 1, 4, 5, 11, 16 | Verified (partly manual) | -02, -04 automated only in PR #95; LIM-004, LIM-006 |
+| REQ-003 Forward-only status change | AC-REQ-003-01..-05 | API-003; Q-002 | `RequestStatus`, `SupportRequestService`; PRs #58, #73, #97 | `RequestStatusTest` (9); PATCH-only tests; FT-102 steps 6–10, 12–14 | Verified (partly manual) | -05 automated only in PR #95; LIM-007, LIM-008, LIM-010 |
+| REQ-004 Synthetic data only | AC-REQ-004-01 | ADR-002 (no real data) | `SupportRequest` (`synthetic = true`); PR #58 | Inspection TC-011 on `e9f93e6` (RUN-010); no test can fail (CRF-009) | Verified by inspection | — |
+| REQ-005 Nothing lost while running | AC-REQ-005-01 | API-004; Q-003 (in memory) | `InMemorySupportRequestRepository`; PRs #58, #67 | `InMemorySupportRequestRepositoryTest` (5); FT-102 steps 4, 12; FT-103 restart | Verified within one run (partly manual) | LIM-001: a restart loses all requests |
+| REQ-006 Role logic in one place | AC-REQ-006-01 | API-005; ADR-0003 (PR #56, not merged) | `RoleCheckService`; PRs #57, #71, #97 | `RoleCheckServiceTest` (9); `CampusConnectAppRoleTransportTest` (5); TC-010 review; FT-102 steps 5, 6, 11, 16, 17 | Verified | LIM-002: the role is a simulated header |
 
 ## Acceptance-Criteria Coverage
 
-<!--
-TEAM CONTENT REQUIRED WHEN ADDITIONAL ACCEPTANCE-CRITERIA DETAIL IS USEFUL
-
-Use this section when a single requirement has several criteria with different
-verification outcomes.
-
-Do not duplicate the Requirements Coverage table unnecessarily.
-
-EXAMPLE ONLY:
+Only the criteria whose evidence differs from the table above:
 
 | Acceptance Criterion | Verification Evidence | Result | Notes |
 |---|---|---|---|
-| AC-REQ-003-01 | `tests/integration/test_status.py` | Passed | Automated |
-| AC-REQ-003-02 | RUN-012 | Partial | External dependency unavailable for one scenario |
-
-Populate actual evidence when useful.
-
-Remove this section if the Requirements Coverage table is sufficient.
--->
-
-| Acceptance Criterion | Verification Evidence | Result | Notes |
-|---|---|---|---|
-|  |  |  |  |
+| AC-REQ-002-02 Empty list | FT-102 step 1 | Passed | Manual only; automated test in PR #95 |
+| AC-REQ-002-04 New submission visible | FT-102 steps 2, 4 | Passed | Manual only; automated test in PR #95 |
+| AC-REQ-003-05 Change visible in the list | FT-102 step 12 | Passed | Manual only; automated test in PR #95 |
+| AC-REQ-004-01 Synthetic data | TC-011 (RUN-010) | Passed | Inspection; the unit test cannot fail (CRF-009, accepted) |
+| AC-REQ-005-01 State kept during the run | FT-102 steps 4, 12; FT-103 | Passed within one run | A restart loses everything (LIM-001) |
 
 ## Architectural Decision Coverage
 
-<!--
-TEAM CONTENT REQUIRED FOR SIGNIFICANT DECISIONS AFFECTING THE RELEASE
-
-Reference ADRs that materially shaped what was delivered.
-
-The goal is to show that major release behavior can be traced back to explicit
-engineering decisions where appropriate.
-
-EXAMPLE ONLY:
-
 | Decision | Release Impact | Implementation / Contract Evidence | Verification |
 |---|---|---|---|
-| ADR-003 | Defines persistence boundary used in release | Persistence Layer, API-004 | Integration tests |
-
-Populate actual decisions below.
-
-Remove this section if no ADR materially affects the release.
--->
-
-| Decision | Release Impact | Implementation / Contract Evidence | Verification |
-|---|---|---|---|
-|  |  |  |  |
+| ADR-001 Local Java layered architecture | Presentation, Logic and Data layers; localhost only | `presentation`, `logic`, `data` packages; API-001..API-005 | TC-010 review; all 36 tests. The ADR is still "Proposed" |
+| ADR-002 Cycle 1 scope tradeoffs | Synthetic data; in-memory storage; no web page, search or AI | `scope.md`; LIM-001, LIM-004 | TC-011; known limitations |
+| ADR-0003 Localhost transport and simulated role | Role only from `X-Simulated-Role`; `PATCH` only for status | `CampusConnectApp` since PR #97 | `CampusConnectAppRoleTransportTest`; FT-102 steps 11, 14. The ADR itself is in PR #56 and **not in the release** |
 
 ## Defect Traceability
 
-<!--
-TEAM CONTENT REQUIRED WHEN DEFECTS MATERIALLY AFFECT RELEASE EVIDENCE
-
-Show important defects that:
-
-- were fixed for the release;
-- remain unresolved;
-- exposed a requirement or verification gap.
-
-Reference:
-
-/docs/quality/defect-log.md
-
-Do not list every trivial defect.
--->
+From [`defect-review.md`](../quality/defect-review.md): 38 defects, 22 Fixed, 9 Deferred, 3 Accepted, 3 Removed from scope, 1 Open.
 
 | Defect ID | Related Requirement / Criterion | Release Disposition | Verification / Limitation |
 |---|---|---|---|
-|  |  |  |  |
+| RF-01, RF-03..RF-05 | REQ-001 | Fixed (PR #67) | `CampusConnectAppSubmitTest`; every CI build |
+| RF-02 | REQ-002, AC-REQ-002-01 | Fixed (PR #76) | HTTP list test; FT-102 step 4 |
+| RF-06, CRF-003, CRF-023 | REQ-006, REQ-003 | Fixed (PR #97) | `CampusConnectAppRoleTransportTest`; FT-102 steps 11, 14 |
+| RF-07 | REQ-003 | Accepted (misleading message only) | FT-102 step 13 |
+| CRF-006, CRF-007 (High) | REQ-005 | Deferred: fix in PR #95, not merged; not reachable through the released API | `defect-review.md` deferred-defect criteria |
+| CRF-009 | REQ-004 | Accepted | TC-011 inspection |
 
 ## Traceability Gaps
 
-<!--
-TEAM CONTENT REQUIRED
-
-Identify gaps that remain at release time.
-
-Examples ONLY:
-
-- requirement implemented but not independently verified;
-- acceptance criterion has no runtime evidence;
-- implementation exists but architecture reference is stale;
-- requirement is only partially covered;
-- external dependency prevented verification.
-
-Do not hide gaps.
-
-Reference:
-
-/docs/release/known-limitations.md
-
-where a gap materially limits the release.
--->
-
 | Gap | Affected Evidence | Release Impact | Owner / Follow-Up | Related Limitation |
 |---|---|---|---|---|
-|  |  |  |  |  |
+| Three acceptance criteria checked by hand only | AC-REQ-002-02, -002-04, -003-05 | A future change could break them unnoticed | Sydel Ugwu: merge PR #95 (MT-03) | — |
+| ADR-0003 not in the release | REQ-006 design record | The transport and role decision is only in an open PR | Sydel Ugwu: merge PR #56 | LIM-002 |
+| Runbook not in the release | Operational readiness (MT-06) | The file at the tag is the starter template; the written runbook is in PR #128 | Sydel Ugwu: merge #128 | LIM-001 |
+| Release notes give the tag as `A6-final-release` and no commit | Release identification | A reader must find the commit from the tag | Joanelis Rivera Matos | — |
+| Traceability files not final at the tag | This file and `traceability.md` | Updated only after the tag | Khaja Shabbir Ahmed: this post-release update | — |
 
 ## Release Evidence Summary
 
-<!--
-TEAM CONTENT REQUIRED
-
-Summarize the release's traceability position.
-
-A useful conclusion might state:
-
-- how many release requirements are verified;
-- which are partial or deferred;
-- whether significant gaps remain;
-- whether limitations constrain release claims.
-
-Do not reduce this to a percentage unless the percentage actually provides
-useful information.
-
-Do not claim "100% traceability" merely because every table cell contains text.
-
-Traceability quality depends on meaningful, valid relationships.
--->
+All six Cycle 1 requirements are verified on the released code. REQ-001 and REQ-006 are covered by automated tests and the final HTTP run; REQ-004 by inspection; REQ-002, REQ-003 and REQ-005 partly by hand, because their remaining automated tests are in PR #95, which was not merged. No requirement is deferred, but the release keeps the Cycle 1 limitations: data is lost on restart (LIM-001) and the role is simulated (LIM-002). Two High defects (CRF-006, CRF-007) are deferred; they cannot be reached through the released API. Cycle 2 did not change the code, so the release claims are the Cycle 1 claims, now backed by final test evidence on the tagged code.
 
 ## Review Confirmation
 
-<!--
-TEAM CONTENT REQUIRED
-
-Record who reviewed this release traceability summary and when.
-
-The review should confirm that references point to actual evidence.
-
-This does NOT require every team member to sign unless your team process says
-otherwise.
--->
-
 | Reviewer | Date | Review Result / Notes |
 |---|---|---|
-|  |  |  |
-
-<!--
-FINAL STARTER KIT CHECK — DELETE BEFORE PHASE-GATE SUBMISSION
-
-Before submission:
-
-1. Confirm release identification agrees with release-notes.md.
-2. Include only actual release requirements.
-3. Confirm acceptance-criteria IDs exist.
-4. Confirm architecture and ADR references are valid.
-5. Confirm implementation references point to actual code or repository evidence.
-6. Confirm verification references represent work that actually occurred.
-7. Identify partial or missing evidence explicitly.
-8. Confirm limitations agree with known-limitations.md.
-9. Confirm defects agree with defect-log.md.
-10. Remove ALL instructional HTML comments.
-
-The completed summary should allow a reviewer to move from release requirement
-to engineering solution to verification evidence without reconstructing the
-entire project history.
--->
+| Hamza Bashar (backup) | Pending | Review of the post-release update (#120, #121) |

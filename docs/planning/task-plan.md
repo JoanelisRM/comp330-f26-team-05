@@ -1,52 +1,54 @@
 # Task Plan
 
 **Owner:** Khaja Shabbir Ahmed (Planning & Process Lead) · **Backup:** Nova Kurul
-**Gate:** A6 — Final Cycle 2 Release · **Last updated:** 2026-12-02 · **Tracking issues:** #17 (A3), #110 (A6 re-estimation and maturity backlog)
+**Gate:** A6 — Final Cycle 2 Release · **Last updated:** 2026-12-04 · **Tracking issues:** #17 (A3), #110 (A6 re-estimation and maturity backlog), #120 (A6 traceability)
 
-Every deliverable has a GitHub Issue; the issue and its merged, reviewed PR are the completion evidence. This file is the planning view of that work. Statuses were checked against `main` at `981e2aa` and GitHub on 2026-12-02. Re-check them on the final commit before the `a6-final-release` tag.
+Every deliverable has a GitHub Issue; the issue and its merged, reviewed PR are the completion evidence. This file is the planning view of that work. **Final statuses are as of the release tag `a6-final-release` (`b706888`, 2026-12-03 23:53), recorded on 2026-12-04, after the tag.** The version of this file in the tag shows the status of 2026-12-02. Review outcomes, CI runs and merge commits for each A6 PR are in [`workflow-traceability.md`](../release/workflow-traceability.md).
 
 ## Active Task Plan
 
 ### Part 1 — A6 deliverables (issues #105–#123)
 
-| Issue | Deliverable | Owner | Backup / Reviewer | PR | Status (2026-12-02) |
+| Issue | Deliverable | Owner | Backup / Reviewer | PR | Final Status at the Tag |
 |---|---|---|---|---|---|
-| #105 | A6 final evidence README | Sydel Ugwu | Nova Kurul | #130 | In review |
-| #106 | Final release notes | Joanelis Rivera Matos | Sydel Ugwu | — | Draft on a branch; no PR yet |
-| #107 | Final release baseline (`a6-final-release` tag, GitHub Release) | Joanelis Rivera Matos | Sydel Ugwu | — | After the last merge |
-| #108 | Changed-file summary since A5 | Joanelis Rivera Matos | Sydel Ugwu | — | Draft on a branch; no PR yet |
-| #109 | Postmortem / Cycle 2 learning summary | Hamza Bashar | Khaja Shabbir Ahmed | #127 | In review |
-| #110 | Cycle 2 re-estimation / maturity backlog | Sydel Ugwu | Nova Kurul | #129, #126 | In review; both change `task-plan.md` and `re-estimation.md` and must be combined into one version |
-| #111 | Final testing and validation evidence | Hamza Bashar | Khaja Shabbir Ahmed | — | Not started |
-| #112 | CI/CD final evidence | Nova Kurul | Joanelis Rivera Matos | #124 | Merged 2026-11-24 (Comment review, no approval) |
-| #113 | Final defect review summary | Hamza Bashar | Khaja Shabbir Ahmed | — | Not started |
-| #114 | Final risk register / residual risks | Khaja Shabbir Ahmed | Hamza Bashar | #125 | Merged 2026-12-02 (last update merged before Hamza's re-check) |
-| #115 | Observability evidence | Nova Kurul | Joanelis Rivera Matos | #124 | Merged 2026-11-24 (Comment review, no approval) |
-| #116 | Runbook / operational readiness | Sydel Ugwu | Nova Kurul | #128 | In review |
-| #117 | Operational failure / recovery notes | Hamza Bashar | Khaja Shabbir Ahmed | #127 | In review |
-| #118 | Security / governance evidence | Nova Kurul | Joanelis Rivera Matos | #124 | Merged 2026-11-24 (Comment review, no approval) |
-| #119 | AI-use log final update | Nova Kurul | Joanelis Rivera Matos | #124 | Merged 2026-11-24 (Comment review, no approval) |
-| #120 | Traceability update | Khaja Shabbir Ahmed | Hamza Bashar | — | After the other A6 PRs merge |
-| #121 | Final workflow traceability evidence | Khaja Shabbir Ahmed | Hamza Bashar | — | After the other A6 PRs merge |
-| #122 | Final presentation materials | Joanelis Rivera Matos | Sydel Ugwu | — | Draft on a branch; no PR yet |
-| #123 | Cycle 2 maturity target disposition | Khaja Shabbir Ahmed | Hamza Bashar | #125 | Merged 2026-12-02 (last update merged before Hamza's re-check) |
+| #105 | A6 final evidence README | Sydel Ugwu | Nova Kurul | #130 | **Not in the release**: approved 2026-12-03 23:34, not merged before the tag |
+| #106 | Final release notes | Joanelis Rivera Matos | Sydel Ugwu | #131 | Done: merged 2026-12-03 (tagged commit `b706888`) |
+| #107 | Final release baseline (`a6-final-release` tag, GitHub Release) | Joanelis Rivera Matos | Sydel Ugwu | — | Done: tag on `b706888`, GitHub Release "Final Release"; issue still open |
+| #108 | Changed-file summary since A5 | Joanelis Rivera Matos | Sydel Ugwu | #131 | Done: merged 2026-12-03 |
+| #109 | Postmortem / Cycle 2 learning summary | Hamza Bashar | Khaja Shabbir Ahmed | #127 | Done: merged 2026-12-02 (review fixes merged before re-approval; checked after the merge) |
+| #110 | Cycle 2 re-estimation / maturity backlog | Sydel Ugwu | Nova Kurul | #126 (#129 closed) | Done through #126, merged 2026-12-02 after re-approval; issue still open |
+| #111 | Final testing and validation evidence | Hamza Bashar | Khaja Shabbir Ahmed | #133 | Done: merged 2026-12-03 after changes requested and re-approval |
+| #112 | CI/CD final evidence | Nova Kurul | Joanelis Rivera Matos | #124 | Done: merged 2026-11-24 (Comment review, no approval) |
+| #113 | Final defect review summary | Hamza Bashar | Khaja Shabbir Ahmed | #132 | Done: merged 2026-12-03 after changes requested and re-approval |
+| #114 | Final risk register / residual risks | Khaja Shabbir Ahmed | Hamza Bashar | #125 | Done: merged 2026-12-02 (last update merged before Hamza's re-check) |
+| #115 | Observability evidence | Nova Kurul | Joanelis Rivera Matos | #124 | Done: merged 2026-11-24 (Comment review, no approval) |
+| #116 | Runbook / operational readiness | Sydel Ugwu | Nova Kurul | #128 | **Not in the release**: approved 2026-12-03 23:33, not merged before the tag |
+| #117 | Operational failure / recovery notes | Hamza Bashar | Khaja Shabbir Ahmed | #127 | Done: merged 2026-12-02 (see #109) |
+| #118 | Security / governance evidence | Nova Kurul | Joanelis Rivera Matos | #124 | Done: merged 2026-11-24 (Comment review, no approval) |
+| #119 | AI-use log final update | Nova Kurul | Joanelis Rivera Matos | #124 | Done: merged 2026-11-24 (Comment review, no approval) |
+| #120 | Traceability update | Khaja Shabbir Ahmed | Hamza Bashar | This PR | **Not in the release**: written after the tag (post-release record) |
+| #121 | Final workflow traceability evidence | Khaja Shabbir Ahmed | Hamza Bashar | This PR | **Not in the release**: written after the tag (post-release record) |
+| #122 | Final presentation materials | Joanelis Rivera Matos | Sydel Ugwu | #131 | Done: merged 2026-12-03 |
+| #123 | Cycle 2 maturity target disposition | Khaja Shabbir Ahmed | Hamza Bashar | #125 | Done: merged 2026-12-02 with the interim status; final status added after the tag |
+
+**At the tag:** 15 of 19 deliverables are in the release (#107 as the tag itself); 4 are not (#105, #116, #120, #121).
 
 ### Part 2 — Cycle 2 maturity targets
 
-Chosen from Cycle 1 evidence; the reason, expected proof and outcome of each are in `docs/release/cycle2-maturity-summary.md` (PR #125). None has its own issue or estimate yet (R-024).
+Chosen from Cycle 1 evidence; the reason, expected proof and final outcome of each are in `docs/release/cycle2-maturity-summary.md`. None had its own issue or estimate (R-024).
 
-| ID | Target | Owner | Status (2026-12-02) |
+| ID | Target | Owner | Final Status at the Tag |
 |---|---|---|---|
 | MT-01 | Observability plan for the running system | Nova Kurul | Done (#124) |
 | MT-02 | Security and governance checklist | Nova Kurul | Done (#124) |
-| MT-03 | Merge the Data Layer fixes and the end-to-end acceptance test | Sydel Ugwu / Hamza Bashar | Not done: PR #95 approved, merge conflict |
-| MT-04 | Branch protection: approval and passing CI before merge | Joanelis Rivera Matos | Not done |
-| MT-05 | `a6-final-release` on the final commit | Joanelis Rivera Matos | After the last merge (#107) |
-| MT-06 | Runbook | Sydel Ugwu | In review (#128) |
-| MT-07 | Durable storage (SQLite) | Sydel Ugwu / Hamza Bashar | Not started |
-| MT-08 | Real authentication | Sydel Ugwu / Nova Kurul | Not started |
-| MT-09 | Controlled reopening with an audit comment | Hamza Bashar / Khaja Shabbir Ahmed | Not started |
-| MT-10 | Browser page | Not assigned | Not started |
+| MT-03 | Merge the Data Layer fixes and the end-to-end acceptance test | Sydel Ugwu / Hamza Bashar | Not done; deferred (PR #95 approved, merge conflict) |
+| MT-04 | Branch protection: approval and passing CI before merge | Joanelis Rivera Matos | Not done; deferred |
+| MT-05 | `a6-final-release` on the final commit | Joanelis Rivera Matos | Done (`b706888`, the last merge; CI run #70) |
+| MT-06 | Runbook | Sydel Ugwu | Not in the release (#128 approved, not merged) |
+| MT-07 | Durable storage (SQLite) | Sydel Ugwu / Hamza Bashar | Not started; deferred |
+| MT-08 | Real authentication | Sydel Ugwu / Nova Kurul | Not started; deferred |
+| MT-09 | Controlled reopening with an audit comment | Hamza Bashar / Khaja Shabbir Ahmed | Not started; deferred |
+| MT-10 | Browser page | Not assigned | Not started; deferred |
 
 ### Part 3 — Cycle 1 build tasks (A4, issues #29–#39)
 
@@ -94,12 +96,14 @@ A task is complete when it meets the team **Definition of Done** in `docs/team/w
 
 ## Blocked Work
 
+Work still blocked when the release was tagged; all of it is outside the release.
+
 | Item | Blocker | Resolution Owner | Needed Action | Impact |
 |---|---|---|---|---|
-| MT-03 (CRF-006, CRF-007) | PR #95 approved but has a merge conflict in `ai-use-log.md` | Sydel Ugwu | Resolve the conflict, re-run CI, merge | Two High findings stay open on `main` |
-| #120, #121 | Need the other A6 PRs merged first | Khaja Shabbir Ahmed | Update after the last merge, before the tag | Traceability would describe an unfinished release |
-| #107 (tag) | Must wait for the last merge | Joanelis Rivera Matos | Tag once; check with `git ls-remote --tags origin` | Wrong tag repeats R-006 |
-| ADR-0003 | PR #56 approved but not merged | Sydel Ugwu | Merge or record why not | Decision record missing from `main` (R-014) |
+| MT-03 (CRF-006, CRF-007) | PR #95 approved but has a merge conflict | Sydel Ugwu | Resolve the conflict, re-run CI and the final tests, merge | Two High findings deferred in the release |
+| ADR-0003 | PR #56 approved but not merged | Sydel Ugwu | Merge or record why not | Decision record missing from the release (R-014) |
+| #116, #105 | PRs #128 and #130 approved but not merged before the tag | Sydel Ugwu | Merge and record them as after the tag | Runbook and A6 README not in the release |
+| #120, #121 | Waited for the other A6 PRs; the tag was created first | Khaja Shabbir Ahmed | This post-release PR | Traceability files in the release are the A5 version and the starter template |
 
 ## Completed Work
 
@@ -117,6 +121,7 @@ A task is complete when it meets the team **Definition of Done** in `docs/team/w
 | TASK-030..042 | A3 deliverables | See Part 4 | PRs #23–#28, #59 | 2026-10-15 to 2026-10-29 |
 | TASK-101..110 | Cycle 1 build | See Part 3 | PRs #57–#97 | 2026-10-29 to 2026-11-10 |
 | A5 | Cycle 1 release evidence | See issues #79–#96 | PRs #92–#104 | 2026-11-10 |
+| A6 | Final Cycle 2 release evidence and tag | See Part 1 | PRs #124–#127, #131–#133; tag `a6-final-release` | 2026-11-24 to 2026-12-03 |
 
 **A2 items not completed:** TASK-014 planning README; TASK-022 Projects board could not be verified (the Projects tab is empty).
 
@@ -131,5 +136,6 @@ A task is complete when it meets the team **Definition of Done** in `docs/team/w
 | 2026-10-21 | TASK-103..105 | Linked to API-001..003 | API contracts merged | PR #23 |
 | 2026-10-21 | TASK-110, TASK-111 | Added role-check task and framework/transport decision task | ADR-001 and API-005 | ADR-001 |
 | 2026-10-21 | A2 items | Statuses recorded as Done / not completed from repository evidence | Keep tagged statuses accurate (A1 feedback) | This file |
-| 2026-12-02 | Part 1, Part 2 | #124 merged (MT-01, MT-02 Done); #127–#130 opened; #125 merged | Review CRF-031 | PRs #124–#130 |
 | 2026-11-24 | All | Statuses for A3, A4 and A5 brought up to date (the file had not been updated since A3); A6 deliverables (#105–#123) and Cycle 2 targets MT-01..MT-10 added | A6 gate; statuses must be accurate when tagged | Issues #105–#123, PR #125 |
+| 2026-12-02 | Part 1, Part 2 | #124 merged (MT-01, MT-02 Done); #127–#130 opened; #125 merged | Review CRF-031 | PRs #124–#130 |
+| 2026-12-04 | Part 1, Part 2, Blocked Work | Final statuses at the tag `a6-final-release` (`b706888`), recorded after the tag: 15 of 19 A6 deliverables in the release; MT-05 Done; MT-06 not in the release; remaining targets deferred | Release tagged on 2026-12-03 | Issues #120, #121; `workflow-traceability.md` |
