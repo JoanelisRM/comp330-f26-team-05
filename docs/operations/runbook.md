@@ -1,434 +1,113 @@
-# Operations Runbook
+# CampusConnect Operational Runbook & Readiness Evidence (Cycle 2)
 
-<!--
-STARTER KIT GUIDANCE — DELETE BEFORE PHASE-GATE SUBMISSION
+- **Deliverable:** Runbook / Operational Readiness Evidence (COMP 330, Assignment 6)
+- **Authoritative GitHub Location:** `/docs/operations/runbook.md`
+- **Primary Owner:** Sydel Ugwu (`@Sugwu123`, Architecture & Development Lead)
+- **Backup Owner / Reviewer:** Nova Kurul (`@selkianova`, Operations & Evidence Lead)
+- **Related Issue:** [Issue #116 - A6: Runbook / Operational Readiness Evidence](https://github.com/JoanelisRM/comp330-f26-team-05/issues/116)
+- **Related Evidence on `main`:** `/pom.xml`, `/.github/workflows/ci.yml`, `/docs/decisions/ADR-001-tech-stack.md`, `/docs/decisions/ADR-002-cycle-1-scope-tradeoffs.md`, `/docs/observability/observability-plan.md`, `/docs/operations/failure-recovery-notes.md`, `/docs/testing/ci-evidence.md`, `/docs/testing/final-test-evidence.md`, `/docs/release/known-limitations.md`
+- **Release Baseline:** `a6-final-release`
+- **Last Updated:** 2026-12-03
 
-This file documents how your team operates, verifies, troubleshoots, and
-recovers the running system.
+## 1. System Overview, Dependencies & Operating Assumptions
 
-A runbook should help another engineer answer questions such as:
+CampusConnect is a layered Java 17 / Maven application implementing the student support request workflow (`Presentation` -> `Logic` -> `Data`, plus `Observability/Logging`) for Team 05.
 
-- How do I know the system is healthy?
-- How is the system started or deployed?
-- What dependencies must be available?
-- What routine checks should be performed?
-- What should I inspect when something fails?
-- How can the system be safely restarted or recovered?
-- Where do I find logs, metrics, or runtime evidence?
+### Dependencies & Supply-Chain Footprint
+- **Java Development Kit (JDK):** OpenJDK 17 or newer (required for `com.sun.net.httpserver.HttpServer`, Java records, and switch expressions).
+- **Build Tool:** Apache Maven 3.9+ (`mvn`).
+- **External Runtime Dependencies:** **None** (zero third-party runtime packages, minimizing supply-chain exposure).
+- **Test-Only Dependency:** `org.junit.jupiter:junit-jupiter:5.10.2` (Eclipse Public License v2.0, `test` scope only).
 
-For a course project, this does NOT need to become an enterprise operations
-manual.
+### Operating Assumptions & Boundaries
+- **Localhost Only:** The HTTP/JSON server binds strictly to `127.0.0.1` (default port `8080`) and is not exposed to public networks.
+- **Synthetic Data Only (`REQ-004`):** No real Loyola student data, university IDs, emails, or credentials are entered, stored, or logged.
+- **Volatile In-Memory Store (`Q-003`):** All requests live in `InMemorySupportRequestRepository` while the JVM runs and reset cleanly on restart.
+- **Simulated Roles (`REQ-006`, PR #97):** `X-Simulated-Role` (`STUDENT` or `STAFF`) is a local demonstration header enforced centrally by `RoleCheckService` (`API-005`), not production SSO authentication.
 
-Document procedures that are real and useful for your system.
+## 2. Setup, Verification, and Run Instructions
 
-IMPORTANT:
+### 2.1 Clone Repository & Check Tooling
+```bash
+git clone https://github.com/JoanelisRM/comp330-f26-team-05.git
+cd comp330-f26-team-05
+java -version
+mvn -version
+```
 
-- Everything inside HTML comments like this is Starter Kit guidance.
-- Remove all instructional comments before the applicable phase-gate submission.
-- Examples inside comments are guidance only.
-- Do not document commands, URLs, credentials, procedures, or capabilities
-  that your system does not actually use.
-- Never place passwords, tokens, private keys, or other secrets in this file.
--->
+### 2.2 Run Automated Unit & HTTP Tests
+```bash
+mvn -B clean test
+```
+Expected result on `main`: `BUILD SUCCESS` with **36 passing JUnit 5 tests across 5 test classes**:
+- `InMemorySupportRequestRepositoryTest`
+- `RoleCheckServiceTest`
+- `RequestStatusTest`
+- `CampusConnectAppSubmitTest`
+- `CampusConnectAppRoleTransportTest`
 
-## System Overview
+*(Note: Additional end-to-end acceptance tests in `Cycle1AcceptanceTest` and repository duplicate-ID hardening `CRF-006` were prepared and approved in unmerged PR #95 and are tracked as pending until merged.)*
 
-<!--
-TEAM CONTENT REQUIRED
+### 2.3 Run Deterministic Diagnostic Verification (`--demo` Mode)
+```bash
+mvn compile exec:java
+```
+Executes the Cycle 1 verification flow (valid submission, whitespace rejection, `STUDENT` role denial, staff list, `OPEN -> IN_PROGRESS -> RESOLVED` transitions, and disallowed `RESOLVED -> OPEN` reopen) and emits structured `AuditLogger` output to `stdout`.
 
-Provide a concise operational description of the system.
+### 2.4 Launch Localhost HTTP/JSON Server
+```bash
+mvn compile exec:java -Dexec.args="--serve 8080"
+```
+To use an alternate port when `8080` is occupied:
+```bash
+mvn compile exec:java -Dexec.args="--serve 8081"
+```
 
-Include information useful to someone who must operate or troubleshoot it,
-such as:
+### 2.5 Live Smoke-Test Commands (`API-001` through `API-005`)
+```bash
+curl -i -X POST http://127.0.0.1:8080/api/requests   -H "Content-Type: application/json"   -H "X-Simulated-Role: STUDENT"   -d '{"category":"Academic Advising","title":"Lab conflict","description":"Synthetic smoke test request"}'
 
-- major runtime components;
-- deployment environment;
-- important external dependencies;
-- authoritative data store;
-- operational entry points.
+curl -i -X GET http://127.0.0.1:8080/api/requests   -H "X-Simulated-Role: STAFF"
 
-Do not repeat the full architecture document.
+curl -i -X PATCH http://127.0.0.1:8080/api/requests/REQ-1001/status   -H "Content-Type: application/json"   -H "X-Simulated-Role: STAFF"   -d '{"newStatus":"IN_PROGRESS"}'
+```
 
-Replace this comment with your team's actual operational overview.
--->
+## 3. Common Failure Symptoms, Diagnosis Steps & Recovery Paths
 
-## Environments
+For additional failure-mode and recovery analysis, see `/docs/operations/failure-recovery-notes.md`.
 
-<!--
-TEAM CONTENT REQUIRED
+| Failure Symptom / HTTP Code | Detection Signal (`AuditLogger` / Console) | Root Cause | Diagnosis Steps | Recovery / Resolution Path |
+|---|---|---|---|---|
+| **HTTP `400 Bad Request` (`VALIDATION_ERROR`)** | `level=WARN` / `event=SUBMISSION_REJECTED` or `TRANSITION_REJECTED` | Missing, empty (`""`), or whitespace-only (`"   "`) `category`, `title`, `description`, or unrecognized `newStatus` value. | Read `missingFields` in JSON body and `details=` in `AuditLogger` output. | Resubmit with non-blank text for all three required fields (`REQ-001`) or valid status enum (`OPEN`, `IN_PROGRESS`, `RESOLVED`). |
+| **HTTP `403 Forbidden` (`ROLE_DENIED`)** | `level=WARN` / `event=ROLE_DENIED` | Missing/blank `X-Simulated-Role` header, invalid role string, `STAFF` calling `POST /api/requests`, or `STUDENT` calling `GET` / `PATCH` endpoints. | Confirm HTTP request includes `X-Simulated-Role` header (`?role=` query fallback was removed in merged PR #97). | Send `X-Simulated-Role: STUDENT` for `POST /api/requests` and `X-Simulated-Role: STAFF` for `GET` / `PATCH`. |
+| **HTTP `404 Not Found` (`NOT_FOUND`)** | `level=WARN` / `event=TRANSITION_REJECTED` | Non-existent `requestId`, wrong endpoint path, or JVM restart cleared in-memory records (`Q-003`). | Call `GET /api/requests` (`X-Simulated-Role: STAFF`) to inspect active `REQ-####` IDs in memory. | Re-create synthetic test records after a restart or correct the `requestId` in the `PATCH` URL. |
+| **HTTP `409 Conflict` (`INVALID_TRANSITION`)** | `level=WARN` / `event=TRANSITION_REJECTED` | Staff tried to skip `IN_PROGRESS` (`OPEN -> RESOLVED`), repeat the current status, or reopen a `RESOLVED` request (`Q-002`). | Check current status via `GET /api/requests` and inspect the transition error in `AuditLogger`. | Follow the forward-only lifecycle `OPEN -> IN_PROGRESS -> RESOLVED` (`REQ-003`). |
+| **Duplicate `requestId` overwrite risk (`CRF-006`)** | Tracked in unmerged PR #95 (`pending`) | On current `main`, calling `repository.save(...)` manually with an existing ID would overwrite that key; production code avoids this by calling `nextRequestId()`. | Verify callers always allocate IDs via `SupportRequestRepository.nextRequestId()`. | Do not reuse existing IDs; once PR #95 merges, duplicate IDs will throw `IllegalArgumentException`. |
+| **`java.net.BindException: Address already in use`** | JVM startup crash on `HttpServer.create` | Another process on the host is bound to `127.0.0.1:8080`. | Run `lsof -i :8080` (macOS/Linux) to identify the PID holding port `8080`. | Stop the conflicting process or start CampusConnect on another port (`-Dexec.args="--serve 8081"`). |
+| **Maven compiler version error during `mvn test`** | `Fatal error compiling: invalid target release: 17` | Shell `JAVA_HOME` points to JDK < 17. | Run `java -version` and `mvn -version` to check active JDK. | Set `JAVA_HOME` to OpenJDK 17+ and re-run `mvn -B clean test`. |
 
-Document the environments that actually exist.
+## 4. Runtime Observability & Rollback Procedure
 
-Examples might include:
+### Structured Audit Log Format (`Q-007`)
+`AuditLogger` (`src/main/java/edu/luc/comp330/campusconnect/observability/AuditLogger.java`) emits one structured line per operation:
+```text
+<ISO-8601-UTC> | level=<INFO|WARN|ERROR> | event=<EVENT_TYPE> | role=<STUDENT|STAFF|NONE> | requestId=<REQ-####|N/A> | outcome=<SUCCESS|REJECTED|DENIED|ERROR> | details=<Message>
+```
+See `/docs/observability/observability-plan.md`, `/docs/testing/ci-evidence.md`, and `/docs/testing/final-test-evidence.md` for full observability and verification details on `main`.
 
-- local development;
-- CI;
-- test;
-- staging;
-- production or course-hosted deployment.
+### Rollback Procedure
+Because every phase gate is immutably tagged in Git (`a4-construction-integration`, `a5-cycle1-release`, `a6-final-release`), an engineer can roll back to the prior verified Cycle 1 release baseline in two commands:
+```bash
+git checkout a5-cycle1-release
+mvn -B clean test
+```
 
-Do not list environments your team does not use.
+## 5. Supportability & Component Ownership
 
-EXAMPLE ONLY:
-
-| Environment | Purpose | Location / Access | Important Notes |
-|---|---|---|---|
-| Test | Team integration and runtime verification | Deployment URL or platform reference | Uses test data only |
-
-Populate the table below with actual environments.
--->
-
-| Environment | Purpose | Location / Access | Important Notes |
-|---|---|---|---|
-|  |  |  |  |
-
-## Dependencies
-
-<!--
-TEAM CONTENT REQUIRED
-
-Identify dependencies required for normal operation.
-
-Examples may include:
-
-- database;
-- identity provider;
-- external API;
-- message service;
-- storage service;
-- configuration source.
-
-Record only dependencies that actually matter operationally.
-
-Do not place credentials or secrets here.
-
-EXAMPLE ONLY:
-
-| Dependency | Purpose | How to Verify | Failure Impact |
-|---|---|---|---|
-| Database | Persistent workflow state | Application health check / connection verification | Core workflow operations unavailable |
-
-Populate the actual table below.
--->
-
-| Dependency | Purpose | How to Verify | Failure Impact |
-|---|---|---|---|
-|  |  |  |  |
-
-## Configuration
-
-<!--
-TEAM CONTENT REQUIRED
-
-Identify important configuration required for operation.
-
-Do NOT include secret values.
-
-Instead, document:
-
-- configuration variable name;
-- purpose;
-- where the value is managed;
-- whether it is required;
-- safe example values when appropriate.
-
-EXAMPLE ONLY:
-
-| Configuration | Purpose | Required | Managed In |
-|---|---|---|---|
-| APP_ENV | Identifies runtime environment | Yes | Deployment configuration |
-
-Populate the actual table below.
--->
-
-| Configuration | Purpose | Required | Managed In |
-|---|---|---|---|
-|  |  |  |  |
-
-## Start / Deploy Procedure
-
-<!--
-TEAM CONTENT REQUIRED
-
-Document the actual procedure used to make the system available.
-
-This may be:
-
-- local startup commands;
-- CI/CD deployment;
-- platform deployment;
-- container startup;
-- another actual process.
-
-Write the procedure so another team member can follow it.
-
-Do not invent manual commands if deployment is automated.
-
-If deployment is handled by CI/CD, describe:
-
-1. what triggers deployment;
-2. where deployment status is visible;
-3. how success is verified; and
-4. what to do if deployment fails.
-
-Replace this comment with the actual procedure.
--->
-
-## Post-Deployment Verification
-
-<!--
-TEAM CONTENT REQUIRED
-
-Define the minimum checks used to determine whether a deployment or startup
-was successful.
-
-Consider:
-
-- health check;
-- application access;
-- critical workflow;
-- database connectivity;
-- authentication;
-- important dependency;
-- logs or metrics.
-
-EXAMPLE ONLY:
-
-| Check | Expected Result | Evidence / Location |
+| Operational Area | Primary Owner | Backup Owner |
 |---|---|---|
-| Application health | Healthy response | Health endpoint |
-| Basic workflow | Test request completes successfully | Runtime evidence entry |
-
-Populate the actual table below.
--->
-
-| Check | Expected Result | Evidence / Location |
-|---|---|---|
-|  |  |  |
-
-## Routine Operational Checks
-
-<!--
-TEAM CONTENT REQUIRED
-
-Identify checks that are useful during normal operation.
-
-Not every project requires recurring manual checks.
-
-Examples might include:
-
-- application availability;
-- failed requests;
-- dependency health;
-- recent deployment status;
-- error logs;
-- relevant runtime metrics.
-
-Do not create unnecessary operational busywork.
-
-Populate only checks that actually help your team understand system health.
--->
-
-| Check | How to Perform | Normal Result | Action if Abnormal |
-|---|---|---|---|
-|  |  |  |  |
-
-## Troubleshooting
-
-<!--
-TEAM CONTENT REQUIRED
-
-Document common or important failure symptoms and the first useful checks.
-
-Do not attempt to document every possible defect.
-
-Focus on operational problems another team member could realistically
-encounter.
-
-EXAMPLE ONLY:
-
-| Symptom | Likely Areas to Check | Evidence to Inspect | Initial Action |
-|---|---|---|---|
-| Application cannot persist requests | Database connectivity, configuration | Health check, application logs | Verify dependency before restarting application |
-
-Populate the actual table below.
--->
-
-| Symptom | Likely Areas to Check | Evidence to Inspect | Initial Action |
-|---|---|---|---|
-|  |  |  |  |
-
-## Logs, Metrics, and Runtime Evidence
-
-<!--
-TEAM CONTENT REQUIRED
-
-Identify where operational evidence can be found.
-
-Reference:
-
-/docs/observability/observability-plan.md
-/docs/observability/metrics-notes.md
-/docs/observability/runtime-evidence.md
-
-Do not duplicate those artifacts here.
-
-The purpose of this section is to tell an operator WHERE to look.
-
-EXAMPLE ONLY:
-
-| Evidence Type | Location / Source | Used For |
-|---|---|---|
-| Application logs | Deployment platform logging view | Investigating runtime errors |
-| Runtime evidence | `/docs/observability/runtime-evidence.md` | Preserved verification results |
-
-Populate the actual table below.
--->
-
-| Evidence Type | Location / Source | Used For |
-|---|---|---|
-|  |  |  |
-
-## Restart and Recovery
-
-<!--
-TEAM CONTENT REQUIRED WHEN RESTART OR RECOVERY PROCEDURES EXIST
-
-Document safe recovery actions.
-
-Examples may include:
-
-- application restart;
-- redeployment;
-- restoring a failed dependency;
-- rollback;
-- data recovery;
-- clearing transient state.
-
-Distinguish between:
-
-- a safe operational action; and
-- an action that risks data loss or requires special approval.
-
-Never recommend destructive recovery merely because it is easy.
-
-EXAMPLE ONLY:
-
-| Situation | Recovery Action | Verification | Risk / Caution |
-|---|---|---|---|
-| Application instance unhealthy | Restart or redeploy application | Health and basic workflow checks | Confirm persistent data is external to the instance |
-
-Populate the actual table below where relevant.
--->
-
-| Situation | Recovery Action | Verification | Risk / Caution |
-|---|---|---|---|
-|  |  |  |  |
-
-## Rollback
-
-<!--
-TEAM CONTENT REQUIRED IF ROLLBACK IS POSSIBLE
-
-Explain how the team returns to a previous known-good version when a deployment
-introduces a serious problem.
-
-Document the actual mechanism used by your project.
-
-If no practical rollback mechanism currently exists, state that explicitly
-and identify the operational consequence.
-
-Do not pretend rollback capability exists if it has not been implemented or
-verified.
--->
-
-## Data Backup and Recovery
-
-<!--
-TEAM CONTENT REQUIRED WHEN THE SYSTEM PERSISTS IMPORTANT DATA
-
-Document what data requires protection and what recovery capability actually
-exists.
-
-Consider:
-
-- what is backed up;
-- how backups occur;
-- retention;
-- who or what performs the backup;
-- how recovery would be performed;
-- whether recovery has been tested.
-
-If the project uses disposable test data and no backup is required, state that
-explicitly.
-
-Do not claim recovery has been tested unless actual evidence exists.
--->
-
-| Data / State | Protection Method | Recovery Method | Verification Status |
-|---|---|---|---|
-|  |  |  |  |
-
-## Incident Escalation
-
-<!--
-TEAM CONTENT REQUIRED
-
-Describe when an operational problem should stop being treated as routine
-troubleshooting and become an incident.
-
-Reference:
-
-/docs/operations/incident-response-notes.md
-
-Possible escalation triggers might include:
-
-- system unavailable;
-- data integrity concern;
-- security concern;
-- repeated critical failure;
-- failed deployment with no safe recovery;
-- issue affecting an important acceptance criterion.
-
-Define triggers appropriate to your actual project.
--->
-
-## Known Operational Limitations
-
-<!--
-TEAM CONTENT REQUIRED
-
-Record limitations honestly.
-
-Examples ONLY:
-
-- no automated rollback;
-- recovery has not yet been tested;
-- monitoring is limited to platform logs;
-- only one deployment environment exists;
-- external dependency outage cannot be mitigated.
-
-Use this section to make operational uncertainty visible rather than hiding it.
--->
-
-| Limitation | Operational Impact | Planned Improvement | Target Gate / Milestone |
-|---|---|---|---|
-|  |  |  |  |
-
-<!--
-FINAL STARTER KIT CHECK — DELETE BEFORE PHASE-GATE SUBMISSION
-
-Before submission:
-
-1. Replace all blank scaffold rows with actual project information or remove
-   unnecessary rows.
-2. Confirm every procedure reflects the system the team actually operates.
-3. Remove sample or hypothetical commands and procedures.
-4. Verify links to observability and incident-response evidence.
-5. Confirm no secrets or protected credentials appear in the file.
-6. Identify unimplemented operational capabilities honestly.
-7. Remove ALL instructional HTML comments.
-
-A reviewer or teammate should be able to use the finished runbook to operate
-and troubleshoot the system without guessing how it works.
--->
+| Architecture, Data Layer (`API-004`) & Runbook | Sydel Ugwu (`@Sugwu123`) | Nova Kurul (`@selkianova`) |
+| GitHub Actions CI (`ci.yml`), Observability & AI Governance | Nova Kurul (`@selkianova`) | Hamza Bashar (`@hbashar786`) |
+| Automated Test Suites, Code Review & Defect Tracking | Hamza Bashar (`@hbashar786`) | Sydel Ugwu (`@Sugwu123`) |
+| Planning, Risk Register & HTTP Endpoint Verification | Khaja Shabbir Ahmed (`@Shabbir04`) | Joanelis Rivera Matos (`@JoanelisRM`) |
+| Final Release Notes, Baseline Tagging & Presentation | Joanelis Rivera Matos (`@JoanelisRM`) | Sydel Ugwu (`@Sugwu123`) |
