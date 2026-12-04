@@ -1,0 +1,56 @@
+# Assignment 6 Final Evidence README (Cycle 2 Operational Maturity & Final Release)
+
+- **Deliverable:** Assignment 6 Final Evidence README (COMP 330, Assignment 6)
+- **Authoritative GitHub Location:** `/docs/release/assignment6-final-release-package.md`
+- **Primary Owner:** Sydel Ugwu (`@Sugwu123`, Architecture & Development Lead; Backup Team Lead)
+- **Backup Owner / Reviewer:** Nova Kurul (`@selkianova`, Operations & Evidence Lead)
+- **Related Issue:** [Issue #105 - A6: Assignment 6 Final Evidence README](https://github.com/JoanelisRM/comp330-f26-team-05/issues/105)
+- **Team:** COMP 330 Fall 2026, Team 05 (`CampusConnect`)
+- **Team Lead / Submitter:** Joanelis Rivera Matos (`@JoanelisRM`)
+- **Remaining Team Members:** Khaja Shabbir Ahmed (`@Shabbir04`), Sydel Ugwu (`@Sugwu123`), Hamza Bashar (`@hbashar786`), Nova Kurul (`@selkianova`)
+- **Repository Clone URL:** `https://github.com/JoanelisRM/comp330-f26-team-05.git`
+- **Phase-Gate Tag Progression:** `a2-planning-estimate` -> `a3-architecture-review` -> `a4-construction-integration` -> `a5-cycle1-release` -> `a6-final-release`
+- **Last Updated:** 2026-12-03
+
+## 1. Executive Summary of Cycle 2 Maturity & Final Release
+
+CampusConnect closes Cycle 2 (`a6-final-release`) with a controlled, verified, and operationally documented Java 17 / Maven student support request system (`REQ-001` through `REQ-006`). Using Cycle 1 postmortem evidence and the Assignment 4 Engineering Assessment, Team 05 focused Cycle 2 on the maturity targets (`MT-01` through `MT-10`) documented in `/docs/release/cycle2-maturity-summary.md` (merged PR #125):
+1. **Verified Test & Transport Baseline on `main`:** Current `main` runs **36 passing JUnit 5 tests across 5 test classes** (`InMemorySupportRequestRepositoryTest`, `RoleCheckServiceTest`, `RequestStatusTest`, `CampusConnectAppSubmitTest`, and `CampusConnectAppRoleTransportTest`), with header-only `X-Simulated-Role` and `PATCH`-only status updates enforced on `main` via merged PR #97. *(Note: Additional Data Layer hardening `CRF-006/007/010` and `Cycle1AcceptanceTest.java` in PR #95 were approved by `@hbashar786` and remain tracked as unmerged follow-up work, consistent with Slide 4 of our Cycle 2 presentation.)*
+2. **Operational Readiness & Failure Recovery:** Added `/docs/operations/runbook.md` ([Issue #116](https://github.com/JoanelisRM/comp330-f26-team-05/issues/116)), `/docs/operations/postmortem-cycle1.md`, and `/docs/operations/failure-recovery-notes.md` (merged PR #127) covering setup, live smoke tests, failure modes, diagnosis, and tag-based rollback.
+3. **Evidence-Based Re-Estimation & Maturity Tracking:** Completed `/docs/planning/re-estimation.md`, `/docs/planning/task-plan.md` (merged PR #126 for [Issue #110](https://github.com/JoanelisRM/comp330-f26-team-05/issues/110)), and `/docs/release/cycle2-maturity-summary.md` (`MT-01` through `MT-10`, merged PR #125).
+4. **Security, Observability & Governance:** Updated `/docs/observability/observability-plan.md`, `/docs/security/security-governance-checklist.md`, `/docs/quality/defect-review.md`, `/docs/planning/risk-register.md`, `/docs/release/known-limitations.md`, and `/docs/ai/ai-use-log.md`.
+
+## 2. Authoritative Assignment 6 Deliverable Evidence Index
+
+| Deliverable | Purpose | Authoritative GitHub Location | Primary / Backup Owner | Related Issue / PR |
+|---|---|---|---|---|
+| **Assignment 6 Final Evidence README** | Master index of final Cycle 2 release evidence and links to all required artifacts | `/docs/release/assignment6-final-release-package.md` | Sydel Ugwu / Nova Kurul | [Issue #105](https://github.com/JoanelisRM/comp330-f26-team-05/issues/105) |
+| **Final Release Notes** | Executive summary of what shipped, what changed after Cycle 1, known limits, mitigations, residual risks, and final release judgment | `/docs/release/final-release-notes.md` | Joanelis Rivera Matos / Sydel Ugwu | [Issue #106](https://github.com/JoanelisRM/comp330-f26-team-05/issues/106), [PR #131](https://github.com/JoanelisRM/comp330-f26-team-05/pull/131) |
+| **Final Release Baseline Evidence** | Identifies the exact, stable repository state (`a6-final-release` tag / GitHub Release / commit SHA) for post-submission inspection | GitHub Release & Tag `a6-final-release` | Joanelis Rivera Matos / Sydel Ugwu | [Issue #107](https://github.com/JoanelisRM/comp330-f26-team-05/issues/107) |
+| **Changed-File Summary Since Assignment 5** | Shows Cycle 2 repository changes including tests, defects, risks, observability, governance, AI-use updates, and presentation artifacts | `/docs/release/changed-files since-a5.md` (PR #131) | Joanelis Rivera Matos / Sydel Ugwu | [Issue #108](https://github.com/JoanelisRM/comp330-f26-team-05/issues/108), [PR #131](https://github.com/JoanelisRM/comp330-f26-team-05/pull/131) |
+| **Postmortem & Operational Failure/Recovery Notes** | Explains what the team learned from Cycle 1 evidence, defects, process problems, failure modes, and recovery paths | `/docs/operations/postmortem-cycle1.md`; `/docs/operations/failure-recovery-notes.md` | Team 05 | Merged PR #127 |
+| **Cycle 2 Re-Estimation & Maturity Target Disposition** | Revised scope, estimates, owners, `MT-01` through `MT-10` maturity targets, Cycle 1 justifications, expected proof, and cut/deferred items | `/docs/planning/re-estimation.md`; `/docs/planning/task-plan.md`; `/docs/release/cycle2-maturity-summary.md` | Khaja Shabbir Ahmed, Sydel Ugwu / Nova Kurul | [Issue #110](https://github.com/JoanelisRM/comp330-f26-team-05/issues/110), Merged PRs #125 & #126 |
+| **Final Testing & Validation Evidence** | 36 passing JUnit 5 tests across `InMemorySupportRequestRepositoryTest`, `RoleCheckServiceTest`, `RequestStatusTest`, `CampusConnectAppSubmitTest`, and `CampusConnectAppRoleTransportTest` | `/docs/testing/final-test-evidence.md`; `/src/test/java/edu/luc/comp330/campusconnect/` | Hamza Bashar, Khaja Shabbir Ahmed / Sydel Ugwu | `/docs/testing/final-test-evidence.md` |
+| **CI/CD Final Evidence** | Automated Maven build and JUnit 5 test workflow (`mvn -B test`) running on PRs and `main` | `/.github/workflows/ci.yml`; `/docs/testing/ci-evidence.md` | Nova Kurul / Hamza Bashar | GitHub Actions |
+| **Final Defect Review Summary** | Defects fixed, mitigated, deferred, or accepted (`CRF-001..014`) with severity, owner, and regression proof | `/docs/quality/defect-review.md` | Hamza Bashar / Sydel Ugwu | `/docs/quality/defect-review.md` |
+| **Final Risk Register & Known Limitations** | Security, governance, operational, AI, technical, and user-facing residual risks (`Q-002`, `Q-003`, simulated role header) with owners and mitigations | `/docs/planning/risk-register.md`; `/docs/release/known-limitations.md` | Khaja Shabbir Ahmed, Nova Kurul | `/docs/release/known-limitations.md` |
+| **Observability Evidence** | Logs, metrics, failure awareness, `AuditLogger` runtime behavior, and operating assumptions | `/docs/observability/observability-plan.md`; `/docs/operations/failure-recovery-notes.md` | Nova Kurul, Sydel Ugwu | `/docs/observability/observability-plan.md` |
+| **Runbook / Operational Readiness Evidence** | Setup/run instructions, common failure symptoms, diagnosis steps, recovery paths, dependencies, and supportability notes | `/docs/operations/runbook.md` | Sydel Ugwu / Nova Kurul | [Issue #116](https://github.com/JoanelisRM/comp330-f26-team-05/issues/116), [PR #128](https://github.com/JoanelisRM/comp330-f26-team-05/pull/128) |
+| **Security / Governance Evidence** | Permissions (`API-005`), approvals, synthetic-data rules (`REQ-004`), audit expectations, and control points | `/docs/security/security-governance-checklist.md` | Nova Kurul / Team 05 | `/docs/security/security-governance-checklist.md` |
+| **Architecture & Decisions** | Layered architecture, component responsibilities, API contracts, and accepted ADRs on `main` | `/docs/architecture/architecture.md`; `/docs/decisions/ADR-001-tech-stack.md`; `/docs/decisions/ADR-002-cycle-1-scope-tradeoffs.md` | Sydel Ugwu, Khaja Shabbir Ahmed, Joanelis Rivera Matos | `/docs/decisions/` *(ADR-0003 tracked in unmerged PR #56)* |
+| **AI-Use Log Final Update** | Complete disclosure of AI assistance across Cycles 1 and 2 with accepted/rejected outputs and human verification | `/docs/ai/ai-use-log.md` | Nova Kurul / All Team Members | `/docs/ai/ai-use-log.md` |
+| **Traceability Update** | Final links from `REQ-001..006` -> GitHub Issues -> PRs/commits -> CI/tests -> demo steps -> release notes | `/docs/planning/traceability.md` | Khaja Shabbir Ahmed, Joanelis Rivera Matos | `/docs/planning/traceability.md` |
+| **Final Presentation Materials Index & Demo Script** | Identifies final 5-slide Cycle 2 presentation deck, controlled demo script, backup materials, and evidence links | `/docs/release/final-presentation-index.md`; `/docs/release/demo-script.md` | Joanelis Rivera Matos / Sydel Ugwu | [Issue #122](https://github.com/JoanelisRM/comp330-f26-team-05/issues/122), [PR #131](https://github.com/JoanelisRM/comp330-f26-team-05/pull/131) |
+
+## 3. Final Release Maturity Gate Verification (Section 9 Checklist)
+
+| Engineering Claim | Reviewer Question | Authoritative Evidence Location on `main` | Status |
+|---|---|---|---|
+| **Product Status** | What works now, what does not work, and what user value is visible? | `/docs/release/final-release-notes.md`; `/docs/release/demo-script.md` | **Verified** |
+| **Cycle 2 Improvement** | What improved after Cycle 1 and why did the team choose those changes? | `/docs/release/cycle2-maturity-summary.md` (`MT-01..MT-10`); `/docs/operations/postmortem-cycle1.md`; `/docs/planning/re-estimation.md` | **Verified** |
+| **Architecture Maturity** | Are boundaries (`Presentation -> Logic -> Data`), contracts (`API-001..005`), and tradeoffs documented? | `/docs/architecture/architecture.md`; `/docs/decisions/ADR-001-tech-stack.md`; `/docs/decisions/ADR-002-cycle-1-scope-tradeoffs.md` | **Verified** |
+| **Quality Evidence** | Do automated tests and CI/CD support the final release claim? | `/.github/workflows/ci.yml` (36 tests across 5 classes on `main`); `/docs/testing/final-test-evidence.md`; `/docs/testing/ci-evidence.md` | **Verified** |
+| **Observability & Operations** | Can another engineer run, observe, diagnose, recover, and support the system within documented limits? | `/docs/operations/runbook.md`; `/docs/observability/observability-plan.md`; `/docs/operations/failure-recovery-notes.md` | **Verified** |
+| **Security & Governance** | Are role boundaries (`API-005`), synthetic-data rules (`REQ-004`), and residual risk owners visible? | `/docs/security/security-governance-checklist.md`; `/docs/planning/risk-register.md`; `/docs/release/known-limitations.md` | **Verified** |
+| **AI Accountability** | Can the team show what AI produced, what humans edited/rejected, and how actual system/CI outputs were verified? | `/docs/ai/ai-use-log.md`; GitHub PR reviews (`#92`, `#93`, `#94`, `#97`, `#125`, `#126`, `#127`, `#128`, `#130`, `#131`) | **Verified** |
+| **Release Baseline Control** | Does every final claim point to the tagged release baseline (`a6-final-release`)? | GitHub Tag `a6-final-release` ([Issue #107](https://github.com/JoanelisRM/comp330-f26-team-05/issues/107)) | **Ready for Freeze** |
